@@ -1,0 +1,3 @@
+{"op": "match", "cases": [{"re": "(\u00e9)(x)?(\ud83d\ude00+)", "flags": [], "s": "a\u00e9\ud83d\ude00\ud83d\ude00b", "mode": "search"}, {"re": "[^a]", "flags": ["u"], "s": "\u00e9\ud83d\ude00\u00e9", "mode": "findall"}, {"re": "a # c", "flags": ["x"], "s": "a", "mode": "fullmatch"}, {"re": "(a)\\1", "flags": [], "s": "aa", "mode": "fullmatch"}, {"re": "(", "flags": [], "s": "", "mode": "search"}, {"re": "a", "flags": ["zz"], "s": "a", "mode": "search"}, {"re": ".", "flags": [], "s": "\ud800", "mode": "search"}, {"re": "a|b", "flags": ["i"], "s": "B", "mode": "fullmatch"}, {"re": "^b", "flags": ["m"], "s": "a\nb", "mode": "search"}]}
+garbage
+{"op": "info"}

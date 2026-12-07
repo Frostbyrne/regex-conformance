@@ -1,0 +1,2 @@
+{"op": "info"}
+{"op": "match", "cases": [{"re": "(a)|(b)", "flags": [], "s": "xb😀b", "mode": "findall"}, {"re": "😀(b)", "flags": ["v"], "s": "x😀b", "mode": "search"}, {"re": "(", "flags": [], "s": "", "mode": "search"}, {"re": "a", "flags": ["bogus"], "s": "a", "mode": "search"}, {"re": "a|ab", "flags": [], "s": "ab", "mode": "fullmatch"}, {"re": "^a$", "flags": ["m"], "s": "a\nb", "mode": "fullmatch"}, {"re": "^a$", "flags": ["m"], "s": "a\nb", "mode": "findall"}, {"re": "x*", "flags": ["v"], "s": "😀a", "mode": "findall"}]}

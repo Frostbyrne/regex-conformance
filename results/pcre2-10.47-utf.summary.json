@@ -1,0 +1,433 @@
+{
+ "impl": "pcre2-10.47-utf",
+ "engine": "pcre2",
+ "info": {
+  "impl": "PCRE2 10.47 2025-10-21 (8-bit, JIT off, u=UTF only) Unicode 16.0.0",
+  "flags": [
+   "i",
+   "m",
+   "s",
+   "x",
+   "u",
+   "ucp",
+   "turkic",
+   "caseless_restrict",
+   "ext_class",
+   "nl_any"
+  ]
+ },
+ "unicode_version": "16.0.0",
+ "pinned": {
+  "pcre2": "10.47",
+  "jit": "off",
+  "u": "PCRE2_UTF only (UCP only when case flag ucp)"
+ },
+ "elapsed_s": 0.7,
+ "cases": 9943,
+ "ran": 8381,
+ "skipped": 1562,
+ "by_family": {
+  "a_props": {
+   "PASS": 2490,
+   "DIALECT_DIFF": 236
+  },
+  "b_casefold": {
+   "SKIP": 140,
+   "PASS": 3819,
+   "DIALECT_DIFF": 33
+  },
+  "c_word": {
+   "SKIP": 633,
+   "KNOWN-ELSEWHERE": 898,
+   "PASS": 368
+  },
+  "d_newline": {
+   "SKIP": 680,
+   "DIALECT_DIFF": 66,
+   "PASS": 274
+  },
+  "e_space": {
+   "SKIP": 14,
+   "DIALECT_DIFF": 10,
+   "PASS": 18
+  },
+  "f_digit": {
+   "SKIP": 15,
+   "DIALECT_DIFF": 10,
+   "PASS": 20
+  },
+  "g_backtrack": {
+   "PASS": 33
+  },
+  "h_astral": {
+   "PASS": 23,
+   "DIALECT_DIFF": 3
+  },
+  "i_setops": {
+   "SKIP": 80,
+   "DIALECT_DIFF": 39,
+   "PASS": 41
+  }
+ },
+ "by_claim_key": {
+  "astral.casefold": {
+   "PASS": 2
+  },
+  "astral.class": {
+   "PASS": 8
+  },
+  "astral.dot": {
+   "PASS": 6
+  },
+  "astral.escape": {
+   "PASS": 2,
+   "DIALECT_DIFF": 3
+  },
+  "astral.offsets": {
+   "PASS": 3
+  },
+  "astral.quant": {
+   "PASS": 2
+  },
+  "backtrack.atomic": {
+   "PASS": 18
+  },
+  "backtrack.possessive": {
+   "PASS": 15
+  },
+  "casefold.backref": {
+   "PASS": 493
+  },
+  "casefold.class": {
+   "PASS": 33,
+   "DIALECT_DIFF": 5
+  },
+  "casefold.literal": {
+   "PASS": 3176,
+   "DIALECT_DIFF": 25
+  },
+  "casefold.multichar": {
+   "PASS": 114,
+   "DIALECT_DIFF": 3
+  },
+  "casefold.property": {
+   "PASS": 3
+  },
+  "digit.d": {
+   "DIALECT_DIFF": 10,
+   "PASS": 20
+  },
+  "newline.anchors_m": {
+   "DIALECT_DIFF": 40,
+   "PASS": 130
+  },
+  "newline.dollar_end": {
+   "PASS": 34
+  },
+  "newline.dot": {
+   "DIALECT_DIFF": 26,
+   "PASS": 110
+  },
+  "props.binary": {
+   "PASS": 510,
+   "DIALECT_DIFF": 8
+  },
+  "props.gc": {
+   "PASS": 1283,
+   "DIALECT_DIFF": 176
+  },
+  "props.script": {
+   "PASS": 524,
+   "DIALECT_DIFF": 9
+  },
+  "props.script_bare": {
+   "DIALECT_DIFF": 30,
+   "PASS": 69
+  },
+  "props.scx": {
+   "PASS": 104,
+   "DIALECT_DIFF": 13
+  },
+  "setops": {
+   "DIALECT_DIFF": 39,
+   "PASS": 41
+  },
+  "space.s": {
+   "DIALECT_DIFF": 10,
+   "PASS": 18
+  },
+  "word.b": {
+   "KNOWN-ELSEWHERE": 885,
+   "PASS": 357
+  },
+  "word.w": {
+   "KNOWN-ELSEWHERE": 13,
+   "PASS": 11
+  }
+ },
+ "totals": {
+  "SKIP": 1562,
+  "PASS": 7086,
+  "DIALECT_DIFF": 397,
+  "KNOWN-ELSEWHERE": 898
+ },
+ "top_divergent_cps": {
+  "DIALECT_DIFF|props.script_bare": [
+   [
+    "U+00B7",
+    1
+   ],
+   [
+    "U+02BC",
+    1
+   ],
+   [
+    "U+02C7",
+    1
+   ],
+   [
+    "U+02C9",
+    1
+   ],
+   [
+    "U+02CB",
+    1
+   ],
+   [
+    "U+02CD",
+    1
+   ],
+   [
+    "U+02D7",
+    1
+   ],
+   [
+    "U+02D9",
+    1
+   ],
+   [
+    "U+0374",
+    1
+   ],
+   [
+    "U+060C",
+    1
+   ],
+   [
+    "U+061B",
+    1
+   ],
+   [
+    "U+061F",
+    1
+   ],
+   [
+    "U+10FB",
+    1
+   ],
+   [
+    "U+16EB",
+    1
+   ],
+   [
+    "U+16ED",
+    1
+   ]
+  ],
+  "DIALECT_DIFF|props.scx": [
+   [
+    "U+1CDC",
+    3
+   ],
+   [
+    "U+16EB",
+    2
+   ],
+   [
+    "U+1802",
+    2
+   ],
+   [
+    "U+1805",
+    2
+   ],
+   [
+    "U+1CD3",
+    2
+   ],
+   [
+    "U+FE45",
+    2
+   ],
+   [
+    "U+1D371",
+    2
+   ],
+   [
+    "U+0303",
+    2
+   ],
+   [
+    "U+1CD2",
+    2
+   ],
+   [
+    "U+3099",
+    2
+   ],
+   [
+    "U+00B7",
+    1
+   ],
+   [
+    "U+02BC",
+    1
+   ],
+   [
+    "U+02C7",
+    1
+   ],
+   [
+    "U+02C9",
+    1
+   ],
+   [
+    "U+02CB",
+    1
+   ]
+  ],
+  "DIALECT_DIFF|casefold.literal": [
+   [
+    "U+017F",
+    2
+   ],
+   [
+    "U+00C5",
+    2
+   ],
+   [
+    "U+03C2",
+    2
+   ],
+   [
+    "U+03A3",
+    2
+   ],
+   [
+    "U+03C3",
+    2
+   ],
+   [
+    "U+03A9",
+    2
+   ],
+   [
+    "U+1E9E",
+    1
+   ],
+   [
+    "U+00DF",
+    1
+   ],
+   [
+    "U+01C4",
+    1
+   ],
+   [
+    "U+01C6",
+    1
+   ],
+   [
+    "U+01C7",
+    1
+   ],
+   [
+    "U+01C9",
+    1
+   ],
+   [
+    "U+AB70",
+    1
+   ],
+   [
+    "U+13A0",
+    1
+   ],
+   [
+    "U+1C90",
+    1
+   ]
+  ],
+  "DIALECT_DIFF|newline.anchors_m": [
+   [
+    "U+000D",
+    6
+   ]
+  ],
+  "DIALECT_DIFF|setops": [
+   [
+    "U+0070",
+    6
+   ],
+   [
+    "U+0061",
+    5
+   ],
+   [
+    "U+0065",
+    5
+   ],
+   [
+    "U+0069",
+    5
+   ],
+   [
+    "U+0078",
+    5
+   ],
+   [
+    "U+0079",
+    5
+   ],
+   [
+    "U+007A",
+    5
+   ],
+   [
+    "U+0041",
+    4
+   ],
+   [
+    "U+0045",
+    4
+   ],
+   [
+    "U+0049",
+    4
+   ],
+   [
+    "U+0062",
+    4
+   ],
+   [
+    "U+0063",
+    4
+   ],
+   [
+    "U+0064",
+    4
+   ],
+   [
+    "U+0066",
+    4
+   ],
+   [
+    "U+0067",
+    4
+   ]
+  ]
+ },
+ "records_written": 1295,
+ "cap_per_category": 3000,
+ "generated": "2026-12-07T10:32:37"
+}

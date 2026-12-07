@@ -1,0 +1,16 @@
+{
+  "impls": [
+    {"name": "rust-regex-1.13.2", "engine": "rust", "cmd": ["rust/target/release/rx_harness", "regex"],
+     "unicode_version": "16.0.0", "pinned": {"regex": "1.13.2", "regex-automata": "0.4.19", "regex-syntax": "0.8.12", "rustc": "1.97.1"}},
+    {"name": "fancy-regex-0.21.0", "engine": "fancy_regex", "cmd": ["rust/target/release/rx_harness", "fancy"],
+     "unicode_version": "16.0.0", "pinned": {"fancy-regex": "0.21.0", "regex-automata": "0.4.19", "regex-syntax": "0.8.12", "rustc": "1.97.1"}},
+    {"name": "go-regexp-1.26.5", "engine": "go", "cmd": ["go/rx_go", "go"],
+     "unicode_version": "15.0.0", "pinned": {"go": "1.26.5"}},
+    {"name": "cpython-re-3.14.6", "engine": "python_re", "cmd": ["python3", "-I", "py_harness.py", "re"],
+     "unicode_version": "16.0.0", "pinned": {"python": "3.14.6"}},
+    {"name": "mrab-regex-2026.12.6", "engine": "python_regex", "cmd": [".venv/bin/python", "-I", "py_harness.py", "regex", "18.0.0"],
+     "unicode_version": "18.0.0", "pinned": {"python": "3.14.6", "regex": "2026.12.6"}},
+    {"name": "mrab-regex-2026.12.6-fullcase", "engine": "python_regex", "cmd": [".venv/bin/python", "-I", "py_harness.py", "regex-fullcase", "18.0.0"],
+     "unicode_version": "18.0.0", "pinned": {"python": "3.14.6", "regex": "2026.12.6"}}
+  ]
+}

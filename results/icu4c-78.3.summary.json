@@ -1,0 +1,326 @@
+{
+ "impl": "icu4c-78.3",
+ "engine": "icu",
+ "info": {
+  "impl": "ICU4C uregex 78.3 Unicode 17.0",
+  "flags": [
+   "i",
+   "m",
+   "s",
+   "x",
+   "u",
+   "unixlines",
+   "uword"
+  ]
+ },
+ "unicode_version": "17.0.0",
+ "pinned": {
+  "icu4c": "78.3 (system libicu, asserted by build.sh)"
+ },
+ "elapsed_s": 0.9,
+ "cases": 9943,
+ "ran": 7762,
+ "skipped": 2181,
+ "by_family": {
+  "a_props": {
+   "PASS": 2719,
+   "DIALECT_DIFF": 7
+  },
+  "b_casefold": {
+   "SKIP": 227,
+   "PASS": 3529,
+   "DIALECT_DIFF": 233,
+   "UNJUDGED": 3
+  },
+  "c_word": {
+   "SKIP": 1266,
+   "PASS": 591,
+   "CLAIM_VIOLATION": 21,
+   "DIALECT_DIFF": 21
+  },
+  "d_newline": {
+   "SKIP": 510,
+   "PASS": 427,
+   "DIALECT_DIFF": 83
+  },
+  "e_space": {
+   "SKIP": 28,
+   "CLAIM_VIOLATION": 4,
+   "PASS": 10
+  },
+  "f_digit": {
+   "SKIP": 30,
+   "PASS": 15
+  },
+  "g_backtrack": {
+   "PASS": 33
+  },
+  "h_astral": {
+   "PASS": 25,
+   "DIALECT_DIFF": 1
+  },
+  "i_setops": {
+   "SKIP": 120,
+   "PASS": 37,
+   "DIALECT_DIFF": 3
+  }
+ },
+ "by_claim_key": {
+  "astral.casefold": {
+   "PASS": 2
+  },
+  "astral.class": {
+   "PASS": 8
+  },
+  "astral.dot": {
+   "PASS": 6
+  },
+  "astral.escape": {
+   "PASS": 4,
+   "DIALECT_DIFF": 1
+  },
+  "astral.offsets": {
+   "PASS": 3
+  },
+  "astral.quant": {
+   "PASS": 2
+  },
+  "backtrack.atomic": {
+   "PASS": 18
+  },
+  "backtrack.possessive": {
+   "PASS": 15
+  },
+  "casefold.backref": {
+   "PASS": 492,
+   "DIALECT_DIFF": 1
+  },
+  "casefold.class": {
+   "PASS": 19
+  },
+  "casefold.literal": {
+   "PASS": 3017,
+   "DIALECT_DIFF": 122
+  },
+  "casefold.multichar": {
+   "DIALECT_DIFF": 110,
+   "PASS": 1
+  },
+  "casefold.property": {
+   "UNJUDGED": 3
+  },
+  "digit.d": {
+   "PASS": 15
+  },
+  "newline.anchors_m": {
+   "PASS": 220,
+   "DIALECT_DIFF": 35
+  },
+  "newline.dollar_end": {
+   "PASS": 44,
+   "DIALECT_DIFF": 7
+  },
+  "newline.dot": {
+   "PASS": 163,
+   "DIALECT_DIFF": 41
+  },
+  "props.binary": {
+   "PASS": 518
+  },
+  "props.gc": {
+   "PASS": 1452,
+   "DIALECT_DIFF": 7
+  },
+  "props.script": {
+   "PASS": 533
+  },
+  "props.script_bare": {
+   "PASS": 99
+  },
+  "props.scx": {
+   "PASS": 117
+  },
+  "setops": {
+   "PASS": 37,
+   "DIALECT_DIFF": 3
+  },
+  "space.s": {
+   "CLAIM_VIOLATION": 4,
+   "PASS": 10
+  },
+  "word.b": {
+   "PASS": 579,
+   "CLAIM_VIOLATION": 21,
+   "DIALECT_DIFF": 21
+  },
+  "word.w": {
+   "PASS": 12
+  }
+ },
+ "totals": {
+  "SKIP": 2181,
+  "PASS": 7386,
+  "DIALECT_DIFF": 348,
+  "UNJUDGED": 3,
+  "CLAIM_VIOLATION": 25
+ },
+ "top_divergent_cps": {
+  "CLAIM_VIOLATION|word.b": [
+   [
+    "U+00AD",
+    3
+   ],
+   [
+    "U+13437",
+    3
+   ],
+   [
+    "U+206D",
+    3
+   ],
+   [
+    "U+0605",
+    3
+   ],
+   [
+    "U+1343F",
+    3
+   ],
+   [
+    "U+202B",
+    3
+   ],
+   [
+    "U+2067",
+    3
+   ],
+   [
+    "U+0062",
+    2
+   ],
+   [
+    "U+2FB9",
+    2
+   ],
+   [
+    "U+2007",
+    2
+   ],
+   [
+    "U+1D04F",
+    2
+   ],
+   [
+    "U+B9A0",
+    2
+   ],
+   [
+    "U+16E85",
+    2
+   ],
+   [
+    "U+2692",
+    2
+   ],
+   [
+    "U+0061",
+    1
+   ]
+  ],
+  "DIALECT_DIFF|newline.dot": [
+   [
+    "U+000D",
+    6
+   ],
+   [
+    "U+000A",
+    6
+   ]
+  ],
+  "DIALECT_DIFF|newline.dollar_end": [
+   [
+    "U+0062",
+    5
+   ],
+   [
+    "U+0061",
+    2
+   ]
+  ],
+  "CLAIM_VIOLATION|space.s": [
+   [
+    "U+000B",
+    4
+   ],
+   [
+    "U+0085",
+    4
+   ]
+  ],
+  "DIALECT_DIFF|setops": [
+   [
+    "U+007E",
+    2
+   ],
+   [
+    "U+1F09",
+    2
+   ],
+   [
+    "U+1F1B",
+    2
+   ],
+   [
+    "U+0391",
+    1
+   ],
+   [
+    "U+03A9",
+    1
+   ],
+   [
+    "U+039E",
+    1
+   ],
+   [
+    "U+03A1",
+    1
+   ],
+   [
+    "U+03A7",
+    1
+   ],
+   [
+    "U+03DA",
+    1
+   ],
+   [
+    "U+03DC",
+    1
+   ],
+   [
+    "U+1F2F",
+    1
+   ],
+   [
+    "U+1F3C",
+    1
+   ],
+   [
+    "U+0370",
+    1
+   ],
+   [
+    "U+0372",
+    1
+   ],
+   [
+    "U+0376",
+    1
+   ]
+  ]
+ },
+ "records_written": 376,
+ "cap_per_category": 3000,
+ "generated": "2026-12-07T10:32:42"
+}

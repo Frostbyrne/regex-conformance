@@ -1,0 +1,20 @@
+{
+  "impls": [
+    {"name": "v8-node-22.23.5-u", "engine": "js_v8", "cmd": ["vendor/node/bin/node", "js/harness.js", "u"],
+     "unicode_version": "17.0.0", "pinned": {"node": "22.23.5", "v8": "12.4.254.21-node.57", "icu": "78.3"}},
+    {"name": "v8-node-22.23.5-v", "engine": "js_v8", "cmd": ["vendor/node/bin/node", "js/harness.js", "v"],
+     "unicode_version": "17.0.0", "pinned": {"node": "22.23.5", "v8": "12.4.254.21-node.57", "icu": "78.3"}},
+    {"name": "java-temurin-21.0.13.1", "engine": "java",
+     "cmd": ["vendor/jdk/bin/java", "-XX:ActiveProcessorCount=1", "-XX:+UseSerialGC", "-cp", "java/build", "RxJava"],
+     "unicode_version": "15.0.0", "pinned": {"temurin": "21.0.13.1+2"}},
+    {"name": "dotnet-10.0.9-interp", "engine": "dotnet",
+     "cmd": ["env", "DOTNET_PROCESSOR_COUNT=1", "DOTNET_gcServer=0", "dotnet/out/RxDotnet", "interp"],
+     "unicode_version": "16.0.0", "pinned": {"dotnet-runtime": "10.0.9", "dotnet-sdk": "10.0.301"}},
+    {"name": "dotnet-10.0.9-compiled", "engine": "dotnet",
+     "cmd": ["env", "DOTNET_PROCESSOR_COUNT=1", "DOTNET_gcServer=0", "dotnet/out/RxDotnet", "compiled"],
+     "unicode_version": "16.0.0", "pinned": {"dotnet-runtime": "10.0.9", "dotnet-sdk": "10.0.301"}},
+    {"name": "dotnet-10.0.9-nonbacktracking", "engine": "dotnet",
+     "cmd": ["env", "DOTNET_PROCESSOR_COUNT=1", "DOTNET_gcServer=0", "dotnet/out/RxDotnet", "nonbacktracking"],
+     "unicode_version": "16.0.0", "pinned": {"dotnet-runtime": "10.0.9", "dotnet-sdk": "10.0.301"}}
+  ]
+}

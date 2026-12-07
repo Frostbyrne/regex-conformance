@@ -1,0 +1,164 @@
+{
+ "impl": "fancy-regex-0.21.0",
+ "engine": "fancy_regex",
+ "info": {
+  "flags": [
+   "crlf",
+   "i",
+   "m",
+   "s",
+   "u",
+   "x"
+  ],
+  "impl": "fancy-regex 0.21.0 (delegating to regex-automata 0.4.19 / regex-syntax 0.8.12; Unicode 16.0.0)"
+ },
+ "unicode_version": "16.0.0",
+ "pinned": {
+  "fancy-regex": "0.21.0",
+  "regex-automata": "0.4.19",
+  "regex-syntax": "0.8.12",
+  "rustc": "1.97.1"
+ },
+ "elapsed_s": 1.8,
+ "cases": 9943,
+ "ran": 7592,
+ "skipped": 2351,
+ "by_family": {
+  "a_props": {
+   "PASS": 2725,
+   "DIALECT_DIFF": 1
+  },
+  "b_casefold": {
+   "SKIP": 227,
+   "PASS": 3704,
+   "UNJUDGED": 3,
+   "CLAIM_VIOLATION": 58
+  },
+  "c_word": {
+   "SKIP": 1266,
+   "PASS": 633
+  },
+  "d_newline": {
+   "SKIP": 680,
+   "DIALECT_DIFF": 93,
+   "PASS": 247
+  },
+  "e_space": {
+   "SKIP": 28,
+   "PASS": 14
+  },
+  "f_digit": {
+   "SKIP": 30,
+   "PASS": 15
+  },
+  "g_backtrack": {
+   "PASS": 33
+  },
+  "h_astral": {
+   "PASS": 25,
+   "DIALECT_DIFF": 1
+  },
+  "i_setops": {
+   "SKIP": 120,
+   "PASS": 36,
+   "DIALECT_DIFF": 4
+  }
+ },
+ "by_claim_key": {
+  "astral.casefold": {
+   "PASS": 2
+  },
+  "astral.class": {
+   "PASS": 8
+  },
+  "astral.dot": {
+   "PASS": 6
+  },
+  "astral.escape": {
+   "PASS": 4,
+   "DIALECT_DIFF": 1
+  },
+  "astral.offsets": {
+   "PASS": 3
+  },
+  "astral.quant": {
+   "PASS": 2
+  },
+  "backtrack.atomic": {
+   "PASS": 18
+  },
+  "backtrack.possessive": {
+   "PASS": 15
+  },
+  "casefold.backref": {
+   "PASS": 435,
+   "CLAIM_VIOLATION": 58
+  },
+  "casefold.class": {
+   "PASS": 19
+  },
+  "casefold.literal": {
+   "PASS": 3139
+  },
+  "casefold.multichar": {
+   "PASS": 111
+  },
+  "casefold.property": {
+   "UNJUDGED": 3
+  },
+  "digit.d": {
+   "PASS": 15
+  },
+  "newline.anchors_m": {
+   "DIALECT_DIFF": 53,
+   "PASS": 117
+  },
+  "newline.dollar_end": {
+   "PASS": 34
+  },
+  "newline.dot": {
+   "DIALECT_DIFF": 40,
+   "PASS": 96
+  },
+  "props.binary": {
+   "PASS": 518
+  },
+  "props.gc": {
+   "PASS": 1458,
+   "DIALECT_DIFF": 1
+  },
+  "props.script": {
+   "PASS": 533
+  },
+  "props.script_bare": {
+   "PASS": 99
+  },
+  "props.scx": {
+   "PASS": 117
+  },
+  "setops": {
+   "PASS": 36,
+   "DIALECT_DIFF": 4
+  },
+  "space.s": {
+   "PASS": 14
+  },
+  "word.b": {
+   "PASS": 621
+  },
+  "word.w": {
+   "PASS": 12
+  }
+ },
+ "totals": {
+  "SKIP": 2351,
+  "PASS": 7432,
+  "UNJUDGED": 3,
+  "CLAIM_VIOLATION": 58,
+  "DIALECT_DIFF": 99
+ },
+ "top_divergent_cps": {},
+ "records_written": 160,
+ "cap_per_category": 3000,
+ "generated": "2026-12-07T10:40:47"
+}

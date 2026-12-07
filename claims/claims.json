@@ -1,0 +1,4862 @@
+{
+ "_doc": "Builds claims/claims.json from the per-engine claim table below.\n\nEvery quote is verified to occur (whitespace/markup-normalised) in the cached copy of the engine's OWN\ndocumentation under claims/docs/ — the build fails if a quote cannot be found.\n\nClaim entry: {\"when\": [flags that must all be present in the case], \"model\": <model name or null>,\n              \"explicit\": bool, \"doc\": <doc key>, \"quote\": \"...\"}\n  model null      -> the docs make no testable claim (divergence = DIALECT_DIFF)\n  explicit false  -> behaviour inferred/inherited, not stated (divergence = DIALECT_DIFF, flagged)\nSyntax entry: {\"when\": [...], \"supported\": true|false|null, \"doc\":..., \"quote\":...}\nThe driver picks, per case, the applicable entry with the most 'when' flags.",
+ "docs": {
+  "pcre2pattern": {
+   "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+   "cached": "claims/docs/pcre2pattern.txt"
+  },
+  "pcre2unicode": {
+   "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+   "cached": "claims/docs/pcre2unicode.txt"
+  },
+  "pcre2api": {
+   "url": "https://www.pcre.org/current/doc/html/pcre2api.html",
+   "cached": "claims/docs/pcre2api.txt"
+  },
+  "re2syntax": {
+   "url": "https://github.com/google/re2/wiki/Syntax",
+   "cached": "claims/docs/re2_syntax.md"
+  },
+  "re2h": {
+   "url": "https://github.com/google/re2/blob/main/re2/re2.h",
+   "cached": "claims/docs/re2_h.txt"
+  },
+  "gosyntax": {
+   "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+   "cached": "claims/docs/go_regexp_syntax.txt"
+  },
+  "goregexp": {
+   "url": "https://pkg.go.dev/regexp@go1.26.5",
+   "cached": "claims/docs/go_regexp.txt"
+  },
+  "rustlib": {
+   "url": "https://docs.rs/regex/1.13.2/regex/",
+   "cached": "claims/docs/rust_regex_1.13.2_lib.rs"
+  },
+  "rustunicode": {
+   "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+   "cached": "claims/docs/rust_regex_UNICODE.md"
+  },
+  "pyre": {
+   "url": "https://docs.python.org/3.14/library/re.html",
+   "cached": "claims/docs/python_re_3.14.txt"
+  },
+  "pyregex": {
+   "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+   "cached": "claims/docs/python_regex_README.rst"
+  },
+  "ecma262": {
+   "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+   "cached": "claims/docs/ecma262.txt"
+  },
+  "java": {
+   "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+   "cached": "claims/docs/java_pattern.txt"
+  },
+  "dnclasses": {
+   "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+   "cached": "claims/docs/dotnet_classes.md"
+  },
+  "dnoptions": {
+   "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+   "cached": "claims/docs/dotnet_options.md"
+  },
+  "dnanchors": {
+   "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/anchors-in-regular-expressions",
+   "cached": "claims/docs/dotnet_anchors.md"
+  },
+  "dngrouping": {
+   "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions",
+   "cached": "claims/docs/dotnet_grouping.md"
+  },
+  "icu": {
+   "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+   "cached": "claims/docs/icu_regexp.md"
+  },
+  "onigre": {
+   "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+   "cached": "claims/docs/onig_RE.txt"
+  },
+  "onigapi": {
+   "url": "https://github.com/kkos/oniguruma/blob/master/doc/API",
+   "cached": "claims/docs/onig_API.txt"
+  },
+  "onigprops": {
+   "url": "https://github.com/kkos/oniguruma/blob/master/doc/UNICODE_PROPERTIES",
+   "cached": "claims/docs/onig_UNICODE_PROPERTIES.txt"
+  },
+  "uts18": {
+   "url": "https://www.unicode.org/reports/tr18/tr18-25.html",
+   "cached": "claims/docs/uts18.txt"
+  }
+ },
+ "family_key_aliases": {
+  "astral.dot": "astral",
+  "astral.class": "astral",
+  "astral.offsets": "astral",
+  "astral.quant": "astral",
+  "astral.escape": "astral",
+  "astral.casefold": "casefold.literal"
+ },
+ "engines": {
+  "pcre2": {
+   "name": "PCRE2",
+   "flags_map": {
+    "u": "PCRE2_UTF",
+    "ucp": "PCRE2_UCP",
+    "i": "PCRE2_CASELESS",
+    "m": "PCRE2_MULTILINE",
+    "s": "PCRE2_DOTALL",
+    "x": "PCRE2_EXTENDED",
+    "nl_any": "PCRE2_NEWLINE_ANY (compile context)",
+    "turkic": "PCRE2_EXTRA_TURKISH_CASING",
+    "caseless_restrict": "PCRE2_EXTRA_CASELESS_RESTRICT",
+    "ext_class": "PCRE2_ALT_EXTENDED_CLASS"
+   },
+   "uts18_claim": null,
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "The following general category property codes are supported:"
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "If only one letter is specified with \\p or \\P, it includes all the general category properties that start with that letter."
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "Lc Cased letter"
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "Cn Unassigned"
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "The long synonyms for property names that Perl supports (such as \\p{Letter}) are not supported by PCRE2, nor is it permitted to prefix any of these properties with \"Is\"."
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "nor is it permitted to prefix any of these properties with \"Is\"."
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "nor is it permitted to prefix any of these properties with \"Is\"."
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "nor is it permitted to prefix any of these properties with \"Is\"."
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "If a script name is given without a property type, for example, \\p{Adlam}, it is treated as \\p{scx:Adlam}."
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "The full names \"script\" and \"script extensions\" for the property types are recognized and, as for all property specifications, an equals sign is an alternative to the colon."
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "The full names \"script\" and \"script extensions\" for the property types are recognized"
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "\\p{scx:Adlam} matches, in addition, characters that have Adlam in their extensions list."
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": null,
+      "note": "'script extensions' (with space) is documented; 'Script_Extensions' relies on loose matching"
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "a number of binary (yes/no) properties"
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "called a \"possessive quantifier\" can be used."
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "Atomic groups are not capture groups."
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [
+       "u"
+      ],
+      "supported": true
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "ext_class"
+      ],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "within the UTS#18 extended syntax, there are operators \"||\", \"&&\", \"--\" and \"~~\" which denote character class union, intersection, subtraction,"
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "ext_class"
+      ],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "there are operators \"||\", \"&&\", \"--\" and \"~~\""
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "ext_class"
+      ],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "there are operators \"||\", \"&&\", \"--\" and \"~~\""
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "ext_class"
+      ],
+      "supported": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "[\\p{L}&&[\\p{Thai}||\\p{Greek}]] matches any letter that is in"
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "Each character has exactly one Unicode general category property, specified by a two-letter abbreviation."
+     }
+    ],
+    "props.script": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "\\p{sc:Adlam} matches characters whose basic script is Adlam"
+     }
+    ],
+    "props.script_bare": [
+     {
+      "when": [],
+      "model": "scx",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "If a script name is given without a property type, for example, \\p{Adlam}, it is treated as \\p{scx:Adlam}."
+     }
+    ],
+    "props.scx": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "\\p{scx:Adlam} matches, in addition, characters that have Adlam in their extensions list."
+     }
+    ],
+    "props.binary": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "a number of binary (yes/no) properties"
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "note": "integration glue: without PCRE2_UTF/UCP the quoted Unicode casing does not apply (8-bit locale tables)"
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "If either PCRE2_UTF or PCRE2_UCP is set, upper/lower case processing makes use of Unicode properties except for characters whose code points are less than 128 and that have at most two case-equivalent values."
+     },
+     {
+      "when": [
+       "ucp"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "If either PCRE2_UTF or PCRE2_UCP is set, upper/lower case processing makes use of Unicode properties except for characters whose code points are less than 128 and that have at most two case-equivalent values."
+     },
+     {
+      "when": [
+       "turkic"
+      ],
+      "model": "turkic",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "With PCRE2_EXTRA_TURKISH_CASING: 'i' = U+0130 (capital I with dot above) U+0131 (small dotless i) = 'I'"
+     },
+     {
+      "when": [
+       "caseless_restrict"
+      ],
+      "model": null,
+      "explicit": false
+     }
+    ],
+    "casefold.multichar": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "note": "integration glue: without PCRE2_UTF/UCP the quoted Unicode casing does not apply (8-bit locale tables)"
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "If either PCRE2_UTF or PCRE2_UCP is set, upper/lower case processing makes use of Unicode properties except for characters whose code points are less than 128 and that have at most two case-equivalent values.",
+      "note": "per-character case equivalence only (no multi-character folding is documented)"
+     },
+     {
+      "when": [
+       "ucp"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "If either PCRE2_UTF or PCRE2_UCP is set, upper/lower case processing makes use of Unicode properties except for characters whose code points are less than 128 and that have at most two case-equivalent values.",
+      "note": "per-character case equivalence only"
+     },
+     {
+      "when": [
+       "turkic"
+      ],
+      "model": "turkic",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "With PCRE2_EXTRA_TURKISH_CASING: 'i' = U+0130 (capital I with dot above) U+0131 (small dotless i) = 'I'"
+     },
+     {
+      "when": [
+       "caseless_restrict"
+      ],
+      "model": null,
+      "explicit": false
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "note": "integration glue: without PCRE2_UTF/UCP the quoted Unicode casing does not apply (8-bit locale tables)"
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "When caseless matching is set, any letters in a class represent both their upper case and lower case versions"
+     },
+     {
+      "when": [
+       "ucp"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "When caseless matching is set, any letters in a class represent both their upper case and lower case versions"
+     },
+     {
+      "when": [
+       "caseless_restrict"
+      ],
+      "model": null,
+      "explicit": false
+     },
+     {
+      "when": [
+       "turkic"
+      ],
+      "model": "turkic",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "With PCRE2_EXTRA_TURKISH_CASING: 'i' = U+0130 (capital I with dot above) U+0131 (small dotless i) = 'I'"
+     }
+    ],
+    "casefold.backref": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "note": "integration glue: without PCRE2_UTF/UCP the quoted Unicode casing does not apply (8-bit locale tables)"
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "If either PCRE2_UTF or PCRE2_UCP is set, upper/lower case processing makes use of Unicode properties except for characters whose code points are less than 128 and that have at most two case-equivalent values."
+     },
+     {
+      "when": [
+       "ucp"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "If either PCRE2_UTF or PCRE2_UCP is set, upper/lower case processing makes use of Unicode properties except for characters whose code points are less than 128 and that have at most two case-equivalent values."
+     },
+     {
+      "when": [
+       "turkic"
+      ],
+      "model": "turkic",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "With PCRE2_EXTRA_TURKISH_CASING: 'i' = U+0130 (capital I with dot above) U+0131 (small dotless i) = 'I'"
+     },
+     {
+      "when": [
+       "caseless_restrict"
+      ],
+      "model": null,
+      "explicit": false
+     }
+    ],
+    "casefold.property": [
+     {
+      "when": [],
+      "model": "lc_closure",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "From release 10.45 the Unicode letter properties Lu (upper case), Ll (lower case), and Lt (title case) are all treated as Lc (cased letter) when caseless matching is set by the PCRE2_CASELESS option or (?i) within the pattern."
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "By default, characters whose code points are greater than 127 never match \\d, \\s, or \\w, and always match \\D, \\S, and \\W"
+     },
+     {
+      "when": [
+       "ucp"
+      ],
+      "model": "pcre2_ucp",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "\\w any character that matches \\p{L}, \\p{N}, \\p{Mn}, or \\p{Pc}"
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "Note that this also applies to \\b and \\B, because they are defined in terms of \\w and \\W."
+     },
+     {
+      "when": [
+       "ucp"
+      ],
+      "model": "pcre2_ucp",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "Note also that PCRE2_UCP affects \\b, and \\B because they are defined in terms of \\w and \\W."
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "By default, characters whose code points are greater than 127 never match \\d, \\s, or \\w"
+     },
+     {
+      "when": [
+       "ucp"
+      ],
+      "model": "pcre2_ucp",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "\\s any character that matches \\p{Z} or \\h or \\v"
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "By default, characters whose code points are greater than 127 never match \\d, \\s, or \\w"
+     },
+     {
+      "when": [
+       "ucp"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "\\d any character that matches \\p{Nd} (decimal digit)"
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": ". match any character except newline (by default)",
+      "note": "build default newline convention is LF"
+     },
+     {
+      "when": [
+       "nl_any"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "(*ANY) all Unicode newline sequences"
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "The newline convention affects where the circumflex and dollar assertions are"
+     },
+     {
+      "when": [
+       "nl_any"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "(*ANY) all Unicode newline sequences"
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "final_lf",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "The dollar character is an assertion that is true only if the current matching point is at the end of the subject string, or immediately before a newline at the end of the string (by default)"
+     },
+     {
+      "when": [
+       "nl_any"
+      ],
+      "model": "final_unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "(*ANY) all Unicode newline sequences"
+     }
+    ],
+    "backtrack.possessive": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "there is no difference in the meaning of a possessive quantifier and the equivalent atomic group"
+     }
+    ],
+    "backtrack.atomic": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "(?>\\d+) can only match an entire sequence of digits."
+     }
+    ],
+    "astral": [
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2unicode",
+      "url": "https://www.pcre.org/current/doc/html/pcre2unicode.html",
+      "quote": "The character escapes \\b, \\B, \\d, \\D, \\s, \\S, \\w, and \\W correctly test characters of any code value"
+     }
+    ],
+    "setops": [
+     {
+      "when": [
+       "ext_class"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pcre2pattern",
+      "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+      "quote": "The PCRE2_ALT_EXTENDED_CLASS option enables an alternative to Perl's (?[...]) syntax, allowing instead extended class behaviour inside ordinary [...] character classes."
+     }
+    ]
+   }
+  },
+  "re2": {
+   "name": "RE2 (C++)",
+   "flags_map": {
+    "u": "UTF-8 (default)",
+    "i": "case_sensitive=false",
+    "m": "(?m)",
+    "s": "dot_nl"
+   },
+   "uts18_claim": null,
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Unicode character class names--general category"
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Unicode character class (one-letter name)"
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "LC cased letter (NOT SUPPORTED)"
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Cn unassigned code points (NOT SUPPORTED)"
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Unicode character class names--scripts"
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "backreference (NOT SUPPORTED)"
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "one or more x, possessive (NOT SUPPORTED)"
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "possessive match of re (NOT SUPPORTED)"
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Unicode character class names--general category"
+     }
+    ],
+    "props.script_bare": [
+     {
+      "when": [],
+      "model": "sc",
+      "explicit": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Unicode character class names--scripts"
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "re2h",
+      "url": "https://github.com/google/re2/blob/main/re2/re2.h",
+      "quote": "When using UTF-8 encoding, case-insensitive matching will perform simple case folding, not full case folding."
+     }
+    ],
+    "casefold.multichar": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "re2h",
+      "url": "https://github.com/google/re2/blob/main/re2/re2.h",
+      "quote": "When using UTF-8 encoding, case-insensitive matching will perform simple case folding, not full case folding."
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "re2h",
+      "url": "https://github.com/google/re2/blob/main/re2/re2.h",
+      "quote": "When using UTF-8 encoding, case-insensitive matching will perform simple case folding, not full case folding."
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "word characters (≡ [0-9A-Za-z_])"
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "at ASCII word boundary"
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "ascii_novt",
+      "explicit": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "whitespace (≡ [\\t\\n\\f\\r ])"
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "digits (≡ [0-9])"
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "let . match \\n (default false)"
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "multi-line mode: ^ and $ match begin/end line in addition to begin/end text (default false)",
+      "note": "line = \\n-terminated; not spelled out"
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "end_only",
+      "explicit": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "at end of text (like \\z not \\Z)"
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "re2h",
+      "url": "https://github.com/google/re2/blob/main/re2/re2.h",
+      "quote": "When using UTF-8 encoding, case-insensitive matching will perform simple case folding"
+     }
+    ]
+   }
+  },
+  "go": {
+   "name": "Go regexp",
+   "flags_map": {
+    "u": "(always UTF-8)",
+    "i": "(?i)",
+    "m": "(?m)",
+    "s": "(?s)"
+   },
+   "uts18_claim": null,
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Unicode character class names--general category"
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Unicode character class (one-letter name)"
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": null,
+      "note": "RE2 wiki says NOT SUPPORTED; Go's unicode.Categories/CategoryAliases decide"
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": null,
+      "note": "RE2 wiki says NOT SUPPORTED; Go's unicode tables decide"
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "Unicode character classes are those in unicode.Categories, unicode.CategoryAliases, and unicode.Scripts."
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "Unicode character class names--scripts"
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "backreference (NOT SUPPORTED)"
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "one or more x, possessive (NOT SUPPORTED)"
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "possessive match of re (NOT SUPPORTED)"
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "Unicode character classes are those in unicode.Categories, unicode.CategoryAliases, and unicode.Scripts."
+     }
+    ],
+    "props.script_bare": [
+     {
+      "when": [],
+      "model": "sc",
+      "explicit": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "Unicode character classes are those in unicode.Categories, unicode.CategoryAliases, and unicode.Scripts."
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "re2h",
+      "url": "https://github.com/google/re2/blob/main/re2/re2.h",
+      "quote": "When using UTF-8 encoding, case-insensitive matching will perform simple case folding, not full case folding.",
+      "note": "inherited from RE2 documentation; Go docs do not state the folding"
+     }
+    ],
+    "casefold.multichar": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "re2h",
+      "url": "https://github.com/google/re2/blob/main/re2/re2.h",
+      "quote": "When using UTF-8 encoding, case-insensitive matching will perform simple case folding, not full case folding.",
+      "note": "inherited from RE2 documentation; Go docs do not state the folding"
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "re2h",
+      "url": "https://github.com/google/re2/blob/main/re2/re2.h",
+      "quote": "When using UTF-8 encoding, case-insensitive matching will perform simple case folding, not full case folding.",
+      "note": "inherited from RE2 documentation; Go docs do not state the folding"
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "\\w word characters (== [0-9A-Za-z_])"
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "\\b at ASCII word boundary (\\w on one side and \\W, \\A, or \\z on the other)"
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "ascii_novt",
+      "explicit": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "\\s whitespace (== [\\t\\n\\f\\r ])"
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "\\d digits (== [0-9])"
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "s let . match \\n (default false)"
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": false,
+      "doc": "re2syntax",
+      "url": "https://github.com/google/re2/wiki/Syntax",
+      "quote": "multi-line mode: ^ and $ match begin/end line in addition to begin/end text (default false)",
+      "note": "line = \\n-terminated; not spelled out"
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "end_only",
+      "explicit": true,
+      "doc": "gosyntax",
+      "url": "https://pkg.go.dev/regexp/syntax@go1.26.5",
+      "quote": "$ at end of text (like \\z not \\Z) or line (flag m=true)"
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "goregexp",
+      "url": "https://pkg.go.dev/regexp@go1.26.5",
+      "quote": "All characters are UTF-8-encoded code points."
+     }
+    ]
+   }
+  },
+  "rust": {
+   "name": "Rust regex",
+   "flags_map": {
+    "u": "(default Unicode mode)",
+    "i": "(?i)",
+    "m": "(?m)",
+    "s": "(?s)",
+    "x": "(?x)",
+    "crlf": "(?R)"
+   },
+   "uts18_claim": {
+    "doc": "rustlib",
+    "url": "https://docs.rs/regex/1.13.2/regex/",
+    "quote": "This crate almost fully implements \"Basic Unicode Support\" (Level 1) as specified by the [Unicode Technical Standard #18][UTS18]."
+   },
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "In all cases, property name and value abbreviations are supported, and all names/values are matched loosely without regard for case, whitespace or underscores."
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "For example, `\\p{Letter}` can be equivalently written as `\\pL`."
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "look-around and"
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "\\u{7F}          any hex character code corresponding to a Unicode code point"
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "\\U0000007F      hex character code (exactly eight digits)"
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "[0-9--4]      Direct subtraction (matching 0-9 except 4)"
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "[a-y&&xyz]    Intersection (matching x or y)"
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "union, intersection (`&&`), difference (`--`) and symmetric difference (`~~`)"
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "The regex crate provides full support for nested character classes"
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "General_Category` \\* (including `Any`, `ASCII` and `Assigned`)"
+     }
+    ],
+    "props.script": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "`\\p{Greek}` selects the `Greek` script. Equivalent expressions follow:"
+     }
+    ],
+    "props.script_bare": [
+     {
+      "when": [],
+      "model": "sc",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "`\\p{Greek}` selects the `Greek` script."
+     }
+    ],
+    "props.scx": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "Similarly for `General_Category` (or `gc` for short) and `Script_Extensions` (or `scx` for short)."
+     }
+    ],
+    "props.binary": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "A smattering of boolean properties, including all of those specified by"
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "Case insensitive searching is Unicode-aware and uses simple case folding."
+     }
+    ],
+    "casefold.multichar": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "Case insensitive searching is Unicode-aware and uses simple case folding."
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "Case insensitive searching is Unicode-aware and uses simple case folding."
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "\\w     word character (\\p{Alphabetic} + \\p{M} + \\d + \\p{Pc} + \\p{Join_Control})"
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "\\b              a Unicode word boundary (\\w on one side and \\W, \\A, or \\z on other)"
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "\\s     whitespace (\\p{White_Space})"
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "\\d     digit (\\p{Nd})"
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "only the `\\n` (`END OF LINE`) character is recognized as a line boundary by default."
+     },
+     {
+      "when": [
+       "crlf"
+      ],
+      "model": "crlf",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "One can opt into `\\r\\n|\\r|\\n` being a line boundary via CRLF mode."
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "`^` and `$` are **not** Unicode-aware in multi-line mode. Namely, they only recognize `\\n` (assuming CRLF mode is not enabled)"
+     },
+     {
+      "when": [
+       "crlf"
+      ],
+      "model": "crlf",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "One can opt into `\\r\\n|\\r|\\n` being a line boundary via CRLF mode."
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "end_only",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "$               the end of a haystack (or end-of-line with multi-line mode)"
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustlib",
+      "url": "https://docs.rs/regex/1.13.2/regex/",
+      "quote": "When Unicode mode is enabled (the default), `.` will match an entire Unicode scalar value, even when it is encoded using multiple bytes."
+     }
+    ],
+    "setops": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "rustunicode",
+      "url": "https://github.com/rust-lang/regex/blob/1.13.2/UNICODE.md",
+      "quote": "The regex crate provides full support for nested character classes, along with union, intersection (`&&`), difference (`--`) and symmetric difference (`~~`) operations on arbitrary character classes."
+     }
+    ]
+   }
+  },
+  "python_re": {
+   "name": "CPython re",
+   "flags_map": {
+    "u": "(str patterns, default)",
+    "i": "re.IGNORECASE",
+    "m": "re.MULTILINE",
+    "s": "re.DOTALL",
+    "x": "re.VERBOSE",
+    "ascii": "re.ASCII"
+   },
+   "uts18_claim": null,
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "re has no \\p{...} support"
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "These are known as possessive quantifiers."
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "known as an atomic group"
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "Full Unicode matching (such as Ü matching ü) also works unless the ASCII flag is used to disable non-ASCII matches."
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": "python_re",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "Note that when the Unicode patterns [a-z] or [A-Z] are used in combination with the IGNORECASE flag, they will match the 52 ASCII letters and 4 additional non-ASCII letters"
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "python",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "this includes all Unicode alphanumeric characters (as defined by str.isalnum()), as well as the underscore (_)."
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "python",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "Note that formally, \\b is defined as the boundary between a \\w and a \\W character (or vice versa), or between \\w and the beginning or end of the string."
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "python",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "Matches Unicode whitespace characters (as defined by str.isspace())."
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "Matches any Unicode decimal digit (that is, any character in Unicode character category [Nd])."
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "In the default mode, this matches any character except a newline."
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "Matches the start of the string, and in MULTILINE mode also matches immediately after each newline."
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "final_lf",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "Matches the end of the string or just before the newline at the end of the string"
+     }
+    ],
+    "backtrack.possessive": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "These are known as possessive quantifiers."
+     }
+    ],
+    "backtrack.atomic": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "known as an atomic group"
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "pyre",
+      "url": "https://docs.python.org/3.14/library/re.html",
+      "quote": "Both patterns and strings to be searched can be Unicode strings (str) as well as 8-bit strings (bytes)."
+     }
+    ]
+   }
+  },
+  "python_regex": {
+   "name": "Python regex (mrab)",
+   "flags_map": {
+    "u": "regex.UNICODE",
+    "i": "IGNORECASE",
+    "m": "MULTILINE",
+    "s": "DOTALL",
+    "x": "VERBOSE",
+    "fullcase": "FULLCASE",
+    "v1": "VERSION1",
+    "uword": "WORD",
+    "ascii": "ASCII"
+   },
+   "uts18_claim": null,
+   "unicode_version_claim": {
+    "doc": "pyregex",
+    "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+    "quote": "This module supports Unicode 18.0.0."
+   },
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Possessive quantifiers"
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Atomic grouping ``(?>...)``"
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "v1"
+      ],
+      "supported": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "``--`` (double dash) for difference (\"x--y\" means \"x but not y\")"
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "v1"
+      ],
+      "supported": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "``&&`` for intersection (\"x&&y\" means \"x and y\")"
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "v1"
+      ],
+      "supported": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "``~~`` (double tilde) for symmetric difference (\"x~~y\" means \"x or y, but not both\")"
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "v1"
+      ],
+      "supported": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Version 1 behaviour: nested sets and set operations are supported."
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "This module supports Unicode 18.0.0."
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Case-insensitive matches in Unicode use simple case-folding by default."
+     },
+     {
+      "when": [
+       "fullcase"
+      ],
+      "model": "full",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Use of full case-folding can be turned on using the ``FULLCASE`` flag."
+     },
+     {
+      "when": [
+       "v1"
+      ],
+      "model": "full",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "In version 1 behaviour, the regex module uses full case-folding when performing case-insensitive matches in Unicode."
+     }
+    ],
+    "casefold.multichar": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Case-insensitive matches in Unicode use simple case-folding by default."
+     },
+     {
+      "when": [
+       "fullcase"
+      ],
+      "model": "full",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Use of full case-folding can be turned on using the ``FULLCASE`` flag."
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Case-insensitive matches in Unicode use simple case-folding by default."
+     }
+    ],
+    "casefold.backref": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Case-insensitive matches in Unicode use simple case-folding by default."
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Normally the only line separator is ``\\n`` (``\\x0A``)"
+     },
+     {
+      "when": [
+       "uword"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "but if the ``WORD`` flag is turned on then the line separators are ``\\x0D\\x0A``, ``\\x0A``, ``\\x0B``, ``\\x0C`` and ``\\x0D``, plus ``\\x85``, ``\\u2028`` and ``\\u2029`` when working with Unicode."
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Normally the only line separator is ``\\n`` (``\\x0A``)"
+     },
+     {
+      "when": [
+       "uword"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "It also affects the line anchors ``^`` and ``$`` (in multiline mode)."
+     }
+    ],
+    "backtrack.possessive": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Possessive quantifiers"
+     }
+    ],
+    "backtrack.atomic": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Atomic grouping ``(?>...)``"
+     }
+    ],
+    "setops": [
+     {
+      "when": [
+       "v1"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "pyregex",
+      "url": "https://github.com/mrabarnett/mrab-regex/blob/hg/README.rst",
+      "quote": "Version 1 behaviour: nested sets and set operations are supported."
+     }
+    ]
+   }
+  },
+  "js_v8": {
+   "name": "JavaScript (V8 irregexp)",
+   "flags_map": {
+    "u": "u",
+    "v": "v (UnicodeSets; used instead of u)",
+    "i": "i",
+    "m": "m",
+    "s": "s"
+   },
+   "uts18_claim": null,
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "For example, Script_Extensions (property name) and scx (property alias) are valid, but script_extensions or Scx aren't."
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Script_Extensions (property name) and scx (property alias) are valid"
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "v"
+      ],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "ClassSubtraction ::  ClassSetOperand -- ClassSetOperand"
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "v"
+      ],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "ClassIntersection ::  ClassSetOperand && [lookahead ≠ &] ClassSetOperand"
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": false
+     },
+     {
+      "when": [
+       "v"
+      ],
+      "supported": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "NestedClass ::  [ [lookahead ≠ ^] ClassContents[+UnicodeMode, +UnicodeSetsMode] ]"
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "props.script": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "props.scx": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "props.binary": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Implementations must support the Unicode property names and aliases listed in Table 65, Table 66, and Table 67. To ensure interoperability, implementations must not support any other property names or aliases."
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "note": "non-u /i uses toUppercase-based Canonicalize"
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If HasEitherUnicodeFlag(regexpRecord) is true and regexpRecord.[[IgnoreCase]] is true, thenIf the file CaseFolding.txt of the Unicode Character Database provides a simple or common case folding mapping for char, return the result of applying that mapping to char."
+     },
+     {
+      "when": [
+       "v"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If HasEitherUnicodeFlag(regexpRecord) is true and regexpRecord.[[IgnoreCase]] is true, thenIf the file CaseFolding.txt of the Unicode Character Database provides a simple or common case folding mapping for char, return the result of applying that mapping to char."
+     }
+    ],
+    "casefold.multichar": [
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If HasEitherUnicodeFlag(regexpRecord) is true and regexpRecord.[[IgnoreCase]] is true, thenIf the file CaseFolding.txt of the Unicode Character Database provides a simple or common case folding mapping for char, return the result of applying that mapping to char."
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If HasEitherUnicodeFlag(regexpRecord) is true and regexpRecord.[[IgnoreCase]] is true, thenIf the file CaseFolding.txt of the Unicode Character Database provides a simple or common case folding mapping for char, return the result of applying that mapping to char."
+     }
+    ],
+    "casefold.backref": [
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If HasEitherUnicodeFlag(regexpRecord) is true and regexpRecord.[[IgnoreCase]] is true, thenIf the file CaseFolding.txt of the Unicode Character Database provides a simple or common case folding mapping for char, return the result of applying that mapping to char."
+     }
+    ],
+    "casefold.property": [
+     {
+      "when": [],
+      "model": "scf_closure",
+      "explicit": false,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Let extraWordChars be the CharSet containing all characters c such that c is not in basicWordChars but Canonicalize(regexpRecord, c) is in basicWordChars.",
+      "note": "CharacterSetMatcher compares Canonicalize(ch) with Canonicalize of set members -> closure under scf"
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Let basicWordChars be the CharSet containing every character in the ASCII word characters."
+     },
+     {
+      "when": [
+       "i",
+       "u"
+      ],
+      "model": "js_iu",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Let extraWordChars be the CharSet containing all characters c such that c is not in basicWordChars but Canonicalize(regexpRecord, c) is in basicWordChars."
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Returns a CharSet containing the characters considered “word characters” for the purposes of \\b, \\B, \\w, and \\W."
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "js",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Return the CharSet containing all characters corresponding to a code point on the right-hand side of the WhiteSpace or LineTerminator productions."
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "Return the ten-element CharSet containing the characters 0, 1, 2, 3, 4, 5, 6, 7, 8, and 9."
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "js",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If regexpRecord.[[DotAll]] is not true, thenRemove from charSet all characters corresponding to a code point on the right-hand side of the LineTerminator production."
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "js",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If e = inputLength, or if regexpRecord.[[Multiline]] is true and the character input[e] is matched by LineTerminator, thenReturn continue(matchState)."
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "end_only",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If e = inputLength, or if regexpRecord.[[Multiline]] is true and the character input[e] is matched by LineTerminator, thenReturn continue(matchState)."
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "note": "non-u mode is UTF-16 code units"
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "If HasEitherUnicodeFlag(regexpRecord) is true"
+     }
+    ],
+    "setops": [
+     {
+      "when": [
+       "v"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "ecma262",
+      "url": "https://tc39.es/ecma262/ (draft fetched 2026-12-07; sections 22.2.2.7.3 Canonicalize, 22.2.2.9.3 WordCharacters, 22.2.2.9 CharacterClassEscape, 22.2.2.6 Assertion, 22.2.2.7 Atom, 22.2.2.9.? UnicodeMatchProperty tables, 12.3 Line Terminators)",
+      "quote": "ClassSubtraction ::  ClassSetOperand -- ClassSetOperand"
+     }
+    ]
+   }
+  },
+  "java": {
+   "name": "java.util.regex",
+   "flags_map": {
+    "u": "UNICODE_CASE",
+    "ucc": "UNICODE_CHARACTER_CLASS",
+    "i": "CASE_INSENSITIVE",
+    "m": "MULTILINE",
+    "s": "DOTALL",
+    "x": "COMMENTS",
+    "unixlines": "UNIX_LINES"
+   },
+   "uts18_claim": {
+    "doc": "java",
+    "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+    "quote": "This class is in conformance with Level 1 of Unicode Technical Standard #18: Unicode Regular Expressions, plus RL2.1 Canonical Equivalents and RL2.2 Extended Grapheme Clusters."
+   },
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "Both \\p{L} and \\p{IsL} denote the category of Unicode letters."
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "Both \\p{L} and \\p{IsL} denote the category of Unicode letters."
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "categories can also be specified by using the keyword general_category (or its short form gc) as in general_category=Lu or gc=Lu."
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": null,
+      "note": "only general_category=<short value> is documented"
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "The category names are those defined in the Standard, both normative and informative."
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "Scripts are specified either with the prefix Is, as in IsHiragana, or by using the script keyword (or its short form sc) as in script=Hiragana or sc=Hiragana."
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "or by using the script keyword (or its short form sc) as in script=Hiragana or sc=Hiragana."
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "Scripts are specified either with the prefix Is, as in IsHiragana"
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "Binary properties are specified with the prefix Is, as in IsAlphabetic."
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "Binary properties are specified with the prefix Is, as in IsAlphabetic."
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "can be specified as \\x{2011F}, instead of two consecutive Unicode escape sequences of the surrogate pair \\uD840\\uDD1F."
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "two consecutive Unicode escape sequences of the surrogate pair"
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "[a-z&&[def]]"
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "[a-z&&[def]]"
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "The supported categories are those of The Unicode Standard in the version specified by the Character class."
+     }
+    ],
+    "props.script": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "The script names supported by Pattern are the valid script names accepted and defined by UnicodeScript.forName."
+     }
+    ],
+    "props.binary": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "Binary properties are specified with the prefix Is, as in IsAlphabetic."
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "By default, case-insensitive matching assumes that only characters in the US-ASCII charset are being matched."
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "When this flag is specified then case-insensitive matching, when enabled by the CASE_INSENSITIVE flag, is done in a manner consistent with the Unicode Standard."
+     },
+     {
+      "when": [
+       "ucc"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "The flag implies UNICODE_CASE, that is, it enables Unicode-aware case folding."
+     }
+    ],
+    "casefold.multichar": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "By default, case-insensitive matching assumes that only characters in the US-ASCII charset are being matched."
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "This class is in conformance with Level 1 of Unicode Technical Standard #18: Unicode Regular Expressions, plus RL2.1 Canonical Equivalents and RL2.2 Extended Grapheme Clusters."
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "By default, case-insensitive matching assumes that only characters in the US-ASCII charset are being matched."
+     },
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "This class is in conformance with Level 1 of Unicode Technical Standard #18: Unicode Regular Expressions, plus RL2.1 Canonical Equivalents and RL2.2 Extended Grapheme Clusters."
+     }
+    ],
+    "casefold.backref": [
+     {
+      "when": [
+       "u"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "This class is in conformance with Level 1 of Unicode Technical Standard #18: Unicode Regular Expressions, plus RL2.1 Canonical Equivalents and RL2.2 Extended Grapheme Clusters."
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "A word character: [a-zA-Z_0-9] if UNICODE_CHARACTER_CLASS is not set."
+     },
+     {
+      "when": [
+       "ucc"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "are in conformance with the recommendation of Annex C: Compatibility Properties of Unicode Technical Standard #18: Unicode Regular Expressions, when UNICODE_CHARACTER_CLASS flag is specified."
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "or between a word (\\w) and a non-word character (\\W), in either order."
+     },
+     {
+      "when": [
+       "ucc"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "or between a word (\\w) and a non-word character (\\W), in either order."
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "A whitespace character: [ \\t\\n\\x0B\\f\\r] if UNICODE_CHARACTER_CLASS is not set."
+     },
+     {
+      "when": [
+       "ucc"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "A whitespace character: \\p{IsWhite_Space}"
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "ascii",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "A digit: [0-9] if UNICODE_CHARACTER_CLASS is not set."
+     },
+     {
+      "when": [
+       "ucc"
+      ],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "A digit: \\p{IsDigit}"
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "java",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "The regular expression . matches any character except a line terminator unless the DOTALL flag is specified."
+     },
+     {
+      "when": [
+       "unixlines"
+      ],
+      "model": "lf",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "If UNIX_LINES mode is activated, then the only line terminators recognized are newline characters."
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "java",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "If MULTILINE mode is activated then ^ matches at the beginning of input and after any line terminator except at the end of input. When in MULTILINE mode $ matches just before a line terminator or the end of the input sequence."
+     },
+     {
+      "when": [
+       "unixlines"
+      ],
+      "model": "lf",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "If UNIX_LINES mode is activated, then the only line terminators recognized are newline characters."
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "final_java",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "The regular expression $ matches at the end of the entire input sequence, but also matches just before the last line terminator if this is not followed by any other input character."
+     },
+     {
+      "when": [
+       "unixlines"
+      ],
+      "model": "final_lf",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "If UNIX_LINES mode is activated, then the only line terminators recognized are newline characters."
+     }
+    ],
+    "backtrack.possessive": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true
+     }
+    ],
+    "backtrack.atomic": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "This class is in conformance with Level 1 of Unicode Technical Standard #18: Unicode Regular Expressions, plus RL2.1 Canonical Equivalents and RL2.2 Extended Grapheme Clusters."
+     }
+    ],
+    "setops": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "java",
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/regex/Pattern.html",
+      "quote": "[a-z&&[def]]"
+     }
+    ]
+   },
+   "notes": [
+    "Java claims UTS#18 Level 1 (which includes RL1.6) but its documented line-terminator list omits VT and FF; the driver judges '.'/^/$ against the documented list (model 'java') and reports the Level-1 gap as DIALECT_DIFF with doc_conflict."
+   ]
+  },
+  "dotnet": {
+   "name": ".NET System.Text.RegularExpressions",
+   "flags_map": {
+    "u": "(no-op; UTF-16)",
+    "i": "IgnoreCase",
+    "m": "Multiline",
+    "s": "Singleline",
+    "x": "IgnorePatternWhitespace",
+    "culture_invariant": "CultureInvariant",
+    "ecma": "ECMAScript",
+    "anynewline": "AnyNewLine (.NET 11+)",
+    "nonbacktracking": "NonBacktracking"
+   },
+   "uts18_claim": null,
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": "A general Unicode category or named block."
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": "|`Cs`|Other, Surrogate|"
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": false,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": "|`\\p{IsGreek}+`|Match one or more Greek characters.|",
+      "note": "IsGreek is a BLOCK in .NET, not the script"
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "dngrouping",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions",
+      "quote": "The following grouping construct represents an atomic group"
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": false,
+      "note": "patterns are UTF-16; an astral literal is two chars and a class range over it is a range of surrogates"
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": ".NET supports character class subtraction expressions"
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": "A character in the input string must be a member of a particular Unicode category"
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "doc": "dnoptions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+      "quote": "By default, the casing conventions of the current culture are used."
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "doc": "dnoptions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+      "quote": "By default, the casing conventions of the current culture are used."
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "dotnet",
+      "explicit": true,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": "`\\w` matches any word character. A word character is a member of any of the Unicode categories listed in the following table."
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "dotnet",
+      "explicit": true,
+      "doc": "dnanchors",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/anchors-in-regular-expressions",
+      "quote": "The `\\b` anchor specifies that the match must occur on a boundary between a word character (the `\\w` language element) and a non-word character (the `\\W` language element)."
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "dotnet",
+      "explicit": true,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": "It's equivalent to the `[^\\f\\n\\r\\t\\v\\x85\\p{Z}]` regular expression pattern, or the opposite of the regular expression pattern that is equivalent to `\\s`"
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": "`\\d` matches any decimal digit. It's equivalent to the `\\p{Nd}` regular expression pattern"
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "dnoptions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+      "quote": "Matches any character except `\\n`"
+     },
+     {
+      "when": [
+       "anynewline"
+      ],
+      "model": "dotnet_anynl",
+      "explicit": true,
+      "doc": "dnoptions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+      "quote": "Matches any character except `\\r`, `\\n`, `\\u0085`, `\\u2028`, `\\u2029`"
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "dnoptions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+      "quote": "In neither case does `$` recognize the carriage return/line feed character combination (`\\r\\n`)."
+     },
+     {
+      "when": [
+       "anynewline"
+      ],
+      "model": "dotnet_anynl",
+      "explicit": true,
+      "doc": "dnoptions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+      "quote": "Matches before `\\r\\n`, `\\r`, `\\n`, `\\u0085`, `\\u2028`, `\\u2029`"
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "final_lf",
+      "explicit": true,
+      "doc": "dnoptions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+      "quote": "Matches before `\\n` at end of string"
+     },
+     {
+      "when": [
+       "anynewline"
+      ],
+      "model": "final_dotnet_anynl",
+      "explicit": true,
+      "doc": "dnoptions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/regular-expression-options",
+      "quote": "Matches before any newline sequence at end of string"
+     }
+    ],
+    "backtrack.atomic": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "dngrouping",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions",
+      "quote": "The regular expression engine will match as many characters in the input string as it can. When no further match is possible, it will not backtrack to attempt alternate pattern matches."
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "note": "UTF-16 code-unit engine; no Unicode mode"
+     }
+    ],
+    "setops": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "dnclasses",
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions",
+      "quote": ".NET supports character class subtraction expressions"
+     }
+    ]
+   }
+  },
+  "icu": {
+   "name": "ICU regex",
+   "flags_map": {
+    "u": "(UTF-16 / UChar32, always Unicode)",
+    "i": "UREGEX_CASE_INSENSITIVE",
+    "m": "UREGEX_MULTILINE",
+    "s": "UREGEX_DOTALL",
+    "x": "UREGEX_COMMENTS",
+    "uword": "UREGEX_UWORD",
+    "unixlines": "UREGEX_UNIX_LINES"
+   },
+   "uts18_claim": {
+    "doc": "icu",
+    "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+    "quote": "ICU Regular Expressions conform to version 19 of the [Unicode Technical Standard \\#18](http://www.unicode.org/reports/tr18/), Unicode Regular Expressions, level 1"
+   },
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "[\\p{Letter}&&\\p{script=cyrillic}]"
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "[\\p{Letter}&&\\p{script=cyrillic}]"
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "\\p{Alphabetic}"
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Possessive Match"
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Atomic-match parentheses."
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Logical AND or intersection. Match the set of all Cyrillic letters."
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Subtraction. Match all non-Latin letters."
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Implicit Logical OR or Union of Sets."
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "ICU Regular Expressions conform to version 19 of the [Unicode Technical Standard \\#18](http://www.unicode.org/reports/tr18/), Unicode Regular Expressions, level 1"
+     }
+    ],
+    "props.script": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "ICU Regular Expressions conform to version 19 of the [Unicode Technical Standard \\#18](http://www.unicode.org/reports/tr18/), Unicode Regular Expressions, level 1"
+     }
+    ],
+    "props.binary": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "ICU Regular Expressions conform to version 19 of the [Unicode Technical Standard \\#18](http://www.unicode.org/reports/tr18/), Unicode Regular Expressions, level 1"
+     }
+    ],
+    "props.scx": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "ICU Regular Expressions conform to version 19 of the [Unicode Technical Standard \\#18](http://www.unicode.org/reports/tr18/), Unicode Regular Expressions, level 1"
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": "icu",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Anything from a regular expression pattern that looks like a literal string (even of one character) will be matched against the text using full case folding."
+     }
+    ],
+    "casefold.multichar": [
+     {
+      "when": [],
+      "model": "icu",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "pattern \"fussball\" will match \"fußball\" or \"fussball\"."
+     }
+    ],
+    "casefold.class": [
+     {
+      "when": [],
+      "model": "icu",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Matching of \\[set expressions\\] uses simple matching. A \\[set\\] will match exactly one code point from the text."
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Word characters are \\[\\p{Alphabetic}\\p{Mark}\\p{Decimal_Number}\\p{Connector_Punctuation}\\u200c\\u200d\\]."
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "icu",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Boundaries occur at the transitions between word (\\w) and non-word (\\W) characters, with combining marks ignored."
+     },
+     {
+      "when": [
+       "uword"
+      ],
+      "model": null,
+      "explicit": false,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "If set, word boundaries are found according to the definitions of word found in Unicode UAX 29, Text Boundaries."
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "icu",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "White space is defined as \\[\\t\\n\\f\\r\\p{Z}\\]."
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Match any character with the Unicode General Category of Nd (Number, Decimal Digit.)"
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "icu",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Note that a carriage-return / line-feed pair in text behave as a single line terminator, and will match a single \".\" in a RE pattern. Line terminators are \\u000a, \\u000b, \\u000c, \\u000d, \\u0085, \\u2028, \\u2029 and the sequence \\u000d \\u000a."
+     },
+     {
+      "when": [
+       "unixlines"
+      ],
+      "model": "lf",
+      "explicit": false,
+      "note": "integration glue: UREGEX_UNIX_LINES (uregex.h, not in cached doc) makes only \\n a line terminator"
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "icu",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Line terminating characters are \\u000a, \\u000b, \\u000c, \\u000d, \\u0085, \\u2028, \\u2029 and the sequence \\u000d \\u000a."
+     },
+     {
+      "when": [
+       "unixlines"
+      ],
+      "model": "lf",
+      "explicit": false,
+      "note": "integration glue: UREGEX_UNIX_LINES (uregex.h, not in cached doc) makes only \\n a line terminator"
+     }
+    ],
+    "newline.dollar_end": [
+     {
+      "when": [],
+      "model": "final_icu",
+      "explicit": false,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Match if the current position is at the end of input, but before the final line terminator, if one exists.",
+      "note": "quote is for \\Z; $ without MULTILINE assumed equivalent"
+     }
+    ],
+    "backtrack.possessive": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Possessive Match"
+     }
+    ],
+    "backtrack.atomic": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Atomic-match parentheses."
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "ICU Regular Expressions conform to version 19 of the [Unicode Technical Standard \\#18](http://www.unicode.org/reports/tr18/), Unicode Regular Expressions, level 1"
+     }
+    ],
+    "setops": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "icu",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html",
+      "quote": "Subtraction. Match all non-Latin letters."
+     }
+    ]
+   }
+  },
+  "oniguruma": {
+   "name": "Oniguruma",
+   "flags_map": {
+    "u": "ONIG_ENCODING_UTF8",
+    "i": "ONIG_OPTION_IGNORECASE",
+    "s": "ONIG_OPTION_MULTILINE ('.' matches newline)",
+    "m": "(Ruby syntax: ^/$ are always line anchors)",
+    "x": "ONIG_OPTION_EXTEND"
+   },
+   "uts18_claim": null,
+   "unicode_version_claim": {
+    "doc": "onigprops",
+    "url": "https://github.com/kkos/oniguruma/blob/master/doc/UNICODE_PROPERTIES",
+    "quote": "Unicode Properties (Unicode Version: 16.0.0, Emoji: 16.0)"
+   },
+   "syntax": {
+    "prop.gc_short": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigprops",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/UNICODE_PROPERTIES",
+      "quote": "Uppercase_Letter"
+     }
+    ],
+    "prop.gc_long": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigprops",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/UNICODE_PROPERTIES",
+      "quote": "Uppercase_Letter"
+     }
+    ],
+    "prop.gc_eq": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_eq_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_gc": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_oneletter": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "\\pX (X = C, L, M, N, P, S, Z)"
+     }
+    ],
+    "prop.gc_value_LC": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.gc_value_Cn": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.sc_bare": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigprops",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/UNICODE_PROPERTIES",
+      "quote": "Anatolian_Hieroglyphs"
+     }
+    ],
+    "prop.sc_eq": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.sc_eq_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_script": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.scx": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.scx_long": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.binary": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigprops",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/UNICODE_PROPERTIES",
+      "quote": "Alphabetic"
+     }
+    ],
+    "prop.binary_abbr": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "prop.java_is_binary": [
+     {
+      "when": [],
+      "supported": null
+     }
+    ],
+    "backref": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "possessive": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "possessive (greedy and does not backtrack once match)"
+     }
+    ],
+    "atomic": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "(?>subexp) atomic group"
+     }
+    ],
+    "esc.x_brace": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "\\x{7HHHHHHH} (1-8 digits) hexadecimal char (code point value)"
+     }
+    ],
+    "esc.u_brace": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.U8": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "esc.u_surrogate_pair": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "astral_literal": [
+     {
+      "when": [],
+      "supported": true
+     }
+    ],
+    "setops.ampamp": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "..&&..  intersection (low precedence, only higher than ^)"
+     }
+    ],
+    "setops.nested": [
+     {
+      "when": [],
+      "supported": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "ex. [a-w&&[^c-g]z] ==> ([a-w] AND ([^c-g] OR z)) ==> [abh-w]"
+     }
+    ],
+    "setops.dashdash": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.tilde": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ],
+    "setops.dotnet_sub": [
+     {
+      "when": [],
+      "supported": false
+     }
+    ]
+   },
+   "families": {
+    "props.gc": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false,
+      "doc": "onigprops",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/UNICODE_PROPERTIES",
+      "quote": "Unicode Properties (Unicode Version: 16.0.0, Emoji: 16.0)"
+     }
+    ],
+    "casefold.literal": [
+     {
+      "when": [],
+      "model": null,
+      "explicit": false,
+      "doc": "onigapi",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/API",
+      "quote": "ONIG_OPTION_IGNORECASE ambiguity match on"
+     }
+    ],
+    "word.w": [
+     {
+      "when": [],
+      "model": "onig",
+      "explicit": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "General_Category -- (Letter|Mark|Number|Connector_Punctuation)"
+     }
+    ],
+    "word.b": [
+     {
+      "when": [],
+      "model": "onig",
+      "explicit": false,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "General_Category -- (Letter|Mark|Number|Connector_Punctuation)"
+     }
+    ],
+    "space.s": [
+     {
+      "when": [],
+      "model": "onig",
+      "explicit": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "U+0009, U+000A, U+000B, U+000C, U+000D, U+0085(NEL), General_Category -- Line_Separator -- Paragraph_Separator -- Space_Separator"
+     }
+    ],
+    "digit.d": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "Unicode: General_Category -- Decimal_Number"
+     }
+    ],
+    "newline.dot": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": ". any character (except newline)"
+     }
+    ],
+    "newline.anchors_m": [
+     {
+      "when": [],
+      "model": "lf",
+      "explicit": false,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "^ beginning of the line"
+     }
+    ],
+    "backtrack.possessive": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "ex. /a*+/ === /(?>a*)/"
+     }
+    ],
+    "backtrack.atomic": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "(?>subexp) atomic group"
+     }
+    ],
+    "astral": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": false
+     }
+    ],
+    "setops": [
+     {
+      "when": [],
+      "model": "unicode",
+      "explicit": true,
+      "doc": "onigre",
+      "url": "https://github.com/kkos/oniguruma/blob/master/doc/RE",
+      "quote": "..&&..  intersection (low precedence, only higher than ^)"
+     }
+    ]
+   }
+  }
+ }
+}

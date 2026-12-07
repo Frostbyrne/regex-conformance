@@ -1,0 +1,2 @@
+{"op": "info"}
+{"op": "match", "cases": [{"re": "\\p{Lu}", "flags": ["u"], "s": "Δ", "mode": "fullmatch"}, {"re": "ss", "flags": ["i", "u"], "s": "ß", "mode": "fullmatch"}, {"re": "k", "flags": ["i", "u"], "s": "K", "mode": "fullmatch"}, {"re": "^.$", "flags": ["u"], "s": "😀", "mode": "fullmatch"}, {"re": "a.b", "flags": ["u"], "s": "a b", "mode": "search"}, {"re": "(?>a+)a", "flags": [], "s": "aaa", "mode": "search"}, {"re": "\\bé", "flags": ["u"], "s": "xé", "mode": "search"}]}

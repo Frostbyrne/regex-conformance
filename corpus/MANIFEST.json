@@ -1,0 +1,68 @@
+{
+ "ucd_latest": "18.0.0",
+ "ucd_versions": [
+  "15.0.0",
+  "15.1.0",
+  "16.0.0",
+  "17.0.0",
+  "18.0.0"
+ ],
+ "seed": 18,
+ "sample_size": 21721,
+ "families": {
+  "a_props": {
+   "cases": 2726,
+   "bytes": 19954973,
+   "sha256": "7fa5c48de721f3a8d3ea529dfc99263c082711a5f2a4fea4accc41218cecd622",
+   "with_version_alts": 416
+  },
+  "b_casefold": {
+   "cases": 3992,
+   "bytes": 1310399,
+   "sha256": "d0b8837cddb3461db4f86a9e61e041995f55a1769016ed44f79588c29d355016",
+   "with_version_alts": 186
+  },
+  "c_word": {
+   "cases": 1899,
+   "bytes": 8595693,
+   "sha256": "0e7ada80701c938b213fde300d973f3e6548946f6c02f89d5bb66d0823bd357d",
+   "with_version_alts": 864
+  },
+  "d_newline": {
+   "cases": 1020,
+   "bytes": 355178,
+   "sha256": "a8227cdb5705c6a6b814058ded1ae9c66ac6331e08d5114a290bcf5d724a478c",
+   "with_version_alts": 0
+  },
+  "e_space": {
+   "cases": 42,
+   "bytes": 261844,
+   "sha256": "9f331a2174af21068a511227ac152907b436a9fef7cfc8ffa3569df19ecf4fc1",
+   "with_version_alts": 0
+  },
+  "f_digit": {
+   "cases": 45,
+   "bytes": 738495,
+   "sha256": "8c56a70e230767f977ca1e2cd4ed49868a191f488c49ea5379efe7b66e731bf8",
+   "with_version_alts": 18
+  },
+  "g_backtrack": {
+   "cases": 33,
+   "bytes": 7431,
+   "sha256": "06c80ebab34a5338425d8570ab7d35a1c5478f3f2ea09cc0230a69d7fd13ee0c",
+   "with_version_alts": 0
+  },
+  "h_astral": {
+   "cases": 26,
+   "bytes": 5744,
+   "sha256": "1d675deee16024df4ffd34e67d2531c22dc85c9b849a105b6a394f241fa994f9",
+   "with_version_alts": 0
+  },
+  "i_setops": {
+   "cases": 160,
+   "bytes": 3234340,
+   "sha256": "7258e5c43c0563d6a951fcd8844076c3fe5862eebeae71a4553889b69a33bab2",
+   "with_version_alts": 80
+  }
+ }
+}

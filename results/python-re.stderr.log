@@ -1,0 +1,6 @@
+/home/frost/regex-conformance/harness/python-selftest/harness.py:31: FutureWarning: Possible nested set at position 1
+  p = R.compile(case["re"], fl)
+/home/frost/regex-conformance/harness/python-selftest/harness.py:31: FutureWarning: Possible set intersection at position 4
+  p = R.compile(case["re"], fl)
+/home/frost/regex-conformance/harness/python-selftest/harness.py:31: FutureWarning: Possible set difference at position 4
+  p = R.compile(case["re"], fl)

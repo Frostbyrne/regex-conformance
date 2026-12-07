@@ -1,0 +1,205 @@
+{
+ "impl": "v8-node-22.23.5-v",
+ "engine": "js_v8",
+ "info": {
+  "impl": "node-22.23.5 V8 12.4.254.21-node.57 irregexp (v flag; ICU 78.3; Unicode 17.0.0)",
+  "flags": [
+   "i",
+   "m",
+   "s",
+   "v"
+  ]
+ },
+ "unicode_version": "17.0.0",
+ "pinned": {
+  "node": "22.23.5",
+  "v8": "12.4.254.21-node.57",
+  "icu": "78.3"
+ },
+ "elapsed_s": 2.7,
+ "cases": 9943,
+ "ran": 7462,
+ "skipped": 2481,
+ "by_family": {
+  "a_props": {
+   "PASS": 2569,
+   "DIALECT_DIFF": 157
+  },
+  "b_casefold": {
+   "SKIP": 227,
+   "PASS": 3756,
+   "DIALECT_DIFF": 9
+  },
+  "c_word": {
+   "SKIP": 1266,
+   "DIALECT_DIFF": 587,
+   "PASS": 46
+  },
+  "d_newline": {
+   "SKIP": 850,
+   "DIALECT_DIFF": 33,
+   "PASS": 137
+  },
+  "e_space": {
+   "SKIP": 28,
+   "DIALECT_DIFF": 5,
+   "PASS": 9
+  },
+  "f_digit": {
+   "SKIP": 30,
+   "DIALECT_DIFF": 10,
+   "PASS": 5
+  },
+  "g_backtrack": {
+   "DIALECT_DIFF": 31,
+   "PASS": 2
+  },
+  "h_astral": {
+   "PASS": 23,
+   "DIALECT_DIFF": 3
+  },
+  "i_setops": {
+   "SKIP": 80,
+   "PASS": 48,
+   "DIALECT_DIFF": 32
+  }
+ },
+ "by_claim_key": {
+  "astral.casefold": {
+   "PASS": 2
+  },
+  "astral.class": {
+   "PASS": 8
+  },
+  "astral.dot": {
+   "PASS": 6
+  },
+  "astral.escape": {
+   "DIALECT_DIFF": 3,
+   "PASS": 2
+  },
+  "astral.offsets": {
+   "PASS": 3
+  },
+  "astral.quant": {
+   "PASS": 2
+  },
+  "backtrack.atomic": {
+   "DIALECT_DIFF": 16,
+   "PASS": 2
+  },
+  "backtrack.possessive": {
+   "DIALECT_DIFF": 15
+  },
+  "casefold.backref": {
+   "PASS": 493
+  },
+  "casefold.class": {
+   "PASS": 19
+  },
+  "casefold.literal": {
+   "PASS": 3131,
+   "DIALECT_DIFF": 8
+  },
+  "casefold.multichar": {
+   "PASS": 110,
+   "DIALECT_DIFF": 1
+  },
+  "casefold.property": {
+   "PASS": 3
+  },
+  "digit.d": {
+   "DIALECT_DIFF": 10,
+   "PASS": 5
+  },
+  "newline.anchors_m": {
+   "DIALECT_DIFF": 23,
+   "PASS": 62
+  },
+  "newline.dollar_end": {
+   "PASS": 17
+  },
+  "newline.dot": {
+   "DIALECT_DIFF": 10,
+   "PASS": 58
+  },
+  "props.binary": {
+   "PASS": 510,
+   "DIALECT_DIFF": 8
+  },
+  "props.gc": {
+   "PASS": 1418,
+   "DIALECT_DIFF": 41
+  },
+  "props.script": {
+   "PASS": 524,
+   "DIALECT_DIFF": 9
+  },
+  "props.script_bare": {
+   "DIALECT_DIFF": 99
+  },
+  "props.scx": {
+   "PASS": 117
+  },
+  "setops": {
+   "PASS": 48,
+   "DIALECT_DIFF": 32
+  },
+  "space.s": {
+   "DIALECT_DIFF": 5,
+   "PASS": 9
+  },
+  "word.b": {
+   "DIALECT_DIFF": 579,
+   "PASS": 42
+  },
+  "word.w": {
+   "DIALECT_DIFF": 8,
+   "PASS": 4
+  }
+ },
+ "totals": {
+  "SKIP": 2481,
+  "PASS": 6595,
+  "DIALECT_DIFF": 867
+ },
+ "top_divergent_cps": {
+  "DIALECT_DIFF|casefold.literal": [
+   [
+    "U+1E9E",
+    1
+   ],
+   [
+    "U+00DF",
+    1
+   ],
+   [
+    "U+017F",
+    1
+   ],
+   [
+    "U+10428",
+    1
+   ],
+   [
+    "U+1E922",
+    1
+   ],
+   [
+    "U+03F4",
+    1
+   ],
+   [
+    "U+1FBC",
+    1
+   ],
+   [
+    "U+FB06",
+    1
+   ]
+  ]
+ },
+ "records_written": 867,
+ "cap_per_category": 3000,
+ "generated": "2026-12-07T10:32:56"
+}

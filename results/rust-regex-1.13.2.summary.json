@@ -1,0 +1,172 @@
+{
+ "impl": "rust-regex-1.13.2",
+ "engine": "rust",
+ "info": {
+  "flags": [
+   "crlf",
+   "i",
+   "m",
+   "s",
+   "u",
+   "x"
+  ],
+  "impl": "rust-regex 1.13.2 (regex-automata 0.4.19, regex-syntax 0.8.12; Unicode 16.0.0)"
+ },
+ "unicode_version": "16.0.0",
+ "pinned": {
+  "regex": "1.13.2",
+  "regex-automata": "0.4.19",
+  "regex-syntax": "0.8.12",
+  "rustc": "1.97.1"
+ },
+ "elapsed_s": 4.1,
+ "cases": 9943,
+ "ran": 7592,
+ "skipped": 2351,
+ "by_family": {
+  "a_props": {
+   "PASS": 2725,
+   "DIALECT_DIFF": 1
+  },
+  "b_casefold": {
+   "SKIP": 227,
+   "PASS": 3269,
+   "UNJUDGED": 3,
+   "DIALECT_DIFF": 493
+  },
+  "c_word": {
+   "SKIP": 1266,
+   "PASS": 633
+  },
+  "d_newline": {
+   "SKIP": 680,
+   "DIALECT_DIFF": 93,
+   "PASS": 247
+  },
+  "e_space": {
+   "SKIP": 28,
+   "PASS": 14
+  },
+  "f_digit": {
+   "SKIP": 30,
+   "PASS": 15
+  },
+  "g_backtrack": {
+   "DIALECT_DIFF": 23,
+   "PASS": 10
+  },
+  "h_astral": {
+   "PASS": 25,
+   "DIALECT_DIFF": 1
+  },
+  "i_setops": {
+   "SKIP": 120,
+   "PASS": 36,
+   "DIALECT_DIFF": 4
+  }
+ },
+ "by_claim_key": {
+  "astral.casefold": {
+   "PASS": 2
+  },
+  "astral.class": {
+   "PASS": 8
+  },
+  "astral.dot": {
+   "PASS": 6
+  },
+  "astral.escape": {
+   "PASS": 4,
+   "DIALECT_DIFF": 1
+  },
+  "astral.offsets": {
+   "PASS": 3
+  },
+  "astral.quant": {
+   "PASS": 2
+  },
+  "backtrack.atomic": {
+   "DIALECT_DIFF": 16,
+   "PASS": 2
+  },
+  "backtrack.possessive": {
+   "DIALECT_DIFF": 7,
+   "PASS": 8
+  },
+  "casefold.backref": {
+   "DIALECT_DIFF": 493
+  },
+  "casefold.class": {
+   "PASS": 19
+  },
+  "casefold.literal": {
+   "PASS": 3139
+  },
+  "casefold.multichar": {
+   "PASS": 111
+  },
+  "casefold.property": {
+   "UNJUDGED": 3
+  },
+  "digit.d": {
+   "PASS": 15
+  },
+  "newline.anchors_m": {
+   "DIALECT_DIFF": 53,
+   "PASS": 117
+  },
+  "newline.dollar_end": {
+   "PASS": 34
+  },
+  "newline.dot": {
+   "DIALECT_DIFF": 40,
+   "PASS": 96
+  },
+  "props.binary": {
+   "PASS": 518
+  },
+  "props.gc": {
+   "PASS": 1458,
+   "DIALECT_DIFF": 1
+  },
+  "props.script": {
+   "PASS": 533
+  },
+  "props.script_bare": {
+   "PASS": 99
+  },
+  "props.scx": {
+   "PASS": 117
+  },
+  "setops": {
+   "PASS": 36,
+   "DIALECT_DIFF": 4
+  },
+  "space.s": {
+   "PASS": 14
+  },
+  "word.b": {
+   "PASS": 621
+  },
+  "word.w": {
+   "PASS": 12
+  }
+ },
+ "totals": {
+  "SKIP": 2351,
+  "PASS": 6974,
+  "UNJUDGED": 3,
+  "DIALECT_DIFF": 615
+ },
+ "top_divergent_cps": {
+  "DIALECT_DIFF|backtrack.possessive": [
+   [
+    "U+0061",
+    1
+   ]
+  ]
+ },
+ "records_written": 618,
+ "cap_per_category": 3000,
+ "generated": "2026-12-07T10:33:39"
+}

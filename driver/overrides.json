@@ -1,0 +1,84 @@
+{
+ "_doc": "Integration-time reclassifications. Each rule matches (engine, category, claim_key/id/re/err regex) and turns a CLAIM_VIOLATION or COMPILE_REJECT that triage showed to be the engine's DOCUMENTED behaviour (or a claim-table modelling gap) into DIALECT_DIFF with the reason attached. Rules never touch PASS and never create violations. See findings/CLASSIFICATION.md.",
+ "rules": [
+  {
+   "id": "pcre2-scx-common",
+   "engine": "pcre2",
+   "from": [
+    "CLAIM_VIOLATION"
+   ],
+   "claim_keys": [
+    "props.scx",
+    "props.script_bare"
+   ],
+   "re_regex": "Common|Zyyy|Inherited|Zinh|Qaai",
+   "reason": "PCRE2 documents scx:X as 'characters whose basic script is X' plus 'in addition, characters that have X in their extensions list' (pcre2pattern), i.e. sc=X OR X in scx. For X=Common/Inherited this differs from the UCD Script_Extensions value; all extra code points have sc=Common/Inherited (verified)."
+  },
+  {
+   "id": "pcre2-nlany-dollar-crlf",
+   "engine": "pcre2",
+   "from": [
+    "CLAIM_VIOLATION"
+   ],
+   "claim_keys": [
+    "newline.anchors_m"
+   ],
+   "id_regex": "^d/cr_dollar/",
+   "reason": "PCRE2 docs: in multiline mode 'a dollar character matches before any newlines in the string'; the CRLF-preference sentence is only illustrated for circumflex. $ between CR and LF under NEWLINE_ANY is doc-ambiguous, not a contradiction (UTS#18 RL1.6 would forbid it: DIALECT)."
+  },
+  {
+   "id": "onig-ruby-interval-possessive",
+   "engine": "oniguruma",
+   "from": [
+    "CLAIM_VIOLATION"
+   ],
+   "id_regex": "^g/range_poss",
+   "reason": "doc/RE: '{n,m}+, {n,}+, {n}+ are possessive operators in ONIG_SYNTAX_JAVA and ONIG_SYNTAX_PERL only.' The harness uses ONIG_SYNTAX_RUBY, where a{1,3}+ is (a{1,3})+."
+  },
+  {
+   "id": "re2go-w-under-i",
+   "engine": [
+    "re2",
+    "go"
+   ],
+   "from": [
+    "CLAIM_VIOLATION"
+   ],
+   "claim_keys": [
+    "word.w"
+   ],
+   "flags_has": "i",
+   "reason": "\\w is documented as == [0-9A-Za-z_]; under (?i) RE2/Go apply their documented simple case folding to that class, so U+017F and U+212A match. Consistent with the documented equivalence (same as the js_iu model)."
+  },
+  {
+   "id": "re2-C-without-Cn",
+   "engine": "re2",
+   "from": [
+    "CLAIM_VIOLATION"
+   ],
+   "claim_keys": [
+    "props.gc"
+   ],
+   "re_regex": "^\\\\[pP]\\{?C\\}?$|^\\[\\^\\\\p\\{?C\\}?\\]$|Other\\}",
+   "reason": "RE2 syntax wiki lists 'Cn unassigned code points (NOT SUPPORTED)', so \\p{C} = Cc|Cf|Co|Cs by documentation; all missing code points are gc=Cn."
+  },
+  {
+   "id": "js-v-range-operand",
+   "engine": "js_v8",
+   "from": [
+    "COMPILE_REJECT"
+   ],
+   "re_regex": "^\\[[^\\[\\]]+-[^\\[\\]]+(&&|--)",
+   "reason": "ECMA-262 v-mode grammar: ClassIntersection operands are ClassSetOperand (NestedClass | ClassStringDisjunction | ClassSetCharacter); a bare range like a-z must be nested ([a-z]). SyntaxError is spec-mandated."
+  },
+  {
+   "id": "dotnet-nonbacktracking-unsupported",
+   "engine": "dotnet",
+   "from": [
+    "COMPILE_REJECT"
+   ],
+   "err_regex": "NonBacktracking is not supported",
+   "reason": "RegexOptions.NonBacktracking documents that backreferences, atomic groups, lookarounds and other backtracking constructs are not supported (learn.microsoft.com 'Backtracking in regular expressions' / RegexOptions.NonBacktracking)."
+  }
+ ]
+}

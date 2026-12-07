@@ -1,0 +1,14 @@
+{
+  "impls": [
+    {"name": "pcre2-10.47-utf", "engine": "pcre2", "cmd": ["./c_engines_harness", "pcre2-utf"],
+     "unicode_version": "16.0.0", "pinned": {"pcre2": "10.47", "jit": "off", "u": "PCRE2_UTF only (UCP only when case flag ucp)"}},
+    {"name": "pcre2-10.47-ucp", "engine": "pcre2", "cmd": ["./c_engines_harness", "pcre2-ucp"],
+     "unicode_version": "16.0.0", "pinned": {"pcre2": "10.47", "jit": "off", "u": "PCRE2_UTF|PCRE2_UCP"}},
+    {"name": "oniguruma-6.9.10", "engine": "oniguruma", "cmd": ["./c_engines_harness", "onig"],
+     "unicode_version": "16.0.0", "pinned": {"oniguruma": "6.9.10", "syntax": "ONIG_SYNTAX_RUBY", "encoding": "UTF-8"}},
+    {"name": "icu4c-78.3", "engine": "icu", "cmd": ["./c_engines_harness", "icu"],
+     "unicode_version": "17.0.0", "pinned": {"icu4c": "78.3 (system libicu, asserted by build.sh)"}},
+    {"name": "re2-2025-11-05", "engine": "re2", "cmd": ["./c_engines_harness", "re2"],
+     "unicode_version": "15.1.0", "pinned": {"re2": "2025-11-05 (system libre2.so.11, asserted by build.sh)", "abseil": "20260526.0"}}
+  ]
+}

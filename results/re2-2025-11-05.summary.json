@@ -1,0 +1,298 @@
+{
+ "impl": "re2-2025-11-05",
+ "engine": "re2",
+ "info": {
+  "impl": "RE2 2025-11-05 (C++ API, UTF-8) Unicode 15.1.0",
+  "flags": [
+   "i",
+   "m",
+   "s",
+   "u"
+  ]
+ },
+ "unicode_version": "15.1.0",
+ "pinned": {
+  "re2": "2025-11-05 (system libre2.so.11, asserted by build.sh)",
+  "abseil": "20260526.0"
+ },
+ "elapsed_s": 2.4,
+ "cases": 9943,
+ "ran": 7422,
+ "skipped": 2521,
+ "by_family": {
+  "a_props": {
+   "PASS": 1342,
+   "DIALECT_DIFF": 1384
+  },
+  "b_casefold": {
+   "SKIP": 227,
+   "PASS": 3269,
+   "UNJUDGED": 3,
+   "DIALECT_DIFF": 493
+  },
+  "c_word": {
+   "SKIP": 1266,
+   "DIALECT_DIFF": 587,
+   "PASS": 46
+  },
+  "d_newline": {
+   "SKIP": 850,
+   "DIALECT_DIFF": 61,
+   "PASS": 109
+  },
+  "e_space": {
+   "SKIP": 28,
+   "DIALECT_DIFF": 6,
+   "PASS": 8
+  },
+  "f_digit": {
+   "SKIP": 30,
+   "DIALECT_DIFF": 10,
+   "PASS": 5
+  },
+  "g_backtrack": {
+   "DIALECT_DIFF": 31,
+   "PASS": 2
+  },
+  "h_astral": {
+   "PASS": 23,
+   "DIALECT_DIFF": 3
+  },
+  "i_setops": {
+   "SKIP": 120,
+   "DIALECT_DIFF": 36,
+   "PASS": 4
+  }
+ },
+ "by_claim_key": {
+  "astral.casefold": {
+   "PASS": 2
+  },
+  "astral.class": {
+   "PASS": 8
+  },
+  "astral.dot": {
+   "PASS": 6
+  },
+  "astral.escape": {
+   "PASS": 2,
+   "DIALECT_DIFF": 3
+  },
+  "astral.offsets": {
+   "PASS": 3
+  },
+  "astral.quant": {
+   "PASS": 2
+  },
+  "backtrack.atomic": {
+   "DIALECT_DIFF": 16,
+   "PASS": 2
+  },
+  "backtrack.possessive": {
+   "DIALECT_DIFF": 15
+  },
+  "casefold.backref": {
+   "DIALECT_DIFF": 493
+  },
+  "casefold.class": {
+   "PASS": 19
+  },
+  "casefold.literal": {
+   "PASS": 3139
+  },
+  "casefold.multichar": {
+   "PASS": 111
+  },
+  "casefold.property": {
+   "UNJUDGED": 3
+  },
+  "digit.d": {
+   "DIALECT_DIFF": 10,
+   "PASS": 5
+  },
+  "newline.anchors_m": {
+   "DIALECT_DIFF": 35,
+   "PASS": 50
+  },
+  "newline.dollar_end": {
+   "PASS": 17
+  },
+  "newline.dot": {
+   "DIALECT_DIFF": 26,
+   "PASS": 42
+  },
+  "props.binary": {
+   "DIALECT_DIFF": 518
+  },
+  "props.gc": {
+   "PASS": 1243,
+   "DIALECT_DIFF": 216
+  },
+  "props.script": {
+   "DIALECT_DIFF": 533
+  },
+  "props.script_bare": {
+   "PASS": 99
+  },
+  "props.scx": {
+   "DIALECT_DIFF": 117
+  },
+  "setops": {
+   "DIALECT_DIFF": 36,
+   "PASS": 4
+  },
+  "space.s": {
+   "DIALECT_DIFF": 6,
+   "PASS": 8
+  },
+  "word.b": {
+   "DIALECT_DIFF": 579,
+   "PASS": 42
+  },
+  "word.w": {
+   "DIALECT_DIFF": 8,
+   "PASS": 4
+  }
+ },
+ "totals": {
+  "SKIP": 2521,
+  "PASS": 4808,
+  "UNJUDGED": 3,
+  "DIALECT_DIFF": 2611
+ },
+ "top_divergent_cps": {
+  "DIALECT_DIFF|props.gc": [
+   [
+    "U+0379",
+    2
+   ],
+   [
+    "U+058B",
+    2
+   ],
+   [
+    "U+09C6",
+    2
+   ],
+   [
+    "U+0378",
+    1
+   ],
+   [
+    "U+0380",
+    1
+   ],
+   [
+    "U+0383",
+    1
+   ],
+   [
+    "U+038B",
+    1
+   ],
+   [
+    "U+038D",
+    1
+   ],
+   [
+    "U+03A2",
+    1
+   ],
+   [
+    "U+0530",
+    1
+   ],
+   [
+    "U+0557",
+    1
+   ],
+   [
+    "U+0558",
+    1
+   ],
+   [
+    "U+058C",
+    1
+   ],
+   [
+    "U+0D84",
+    1
+   ],
+   [
+    "U+0D97",
+    1
+   ]
+  ],
+  "DIALECT_DIFF|word.w": [
+   [
+    "U+017F",
+    1
+   ]
+  ],
+  "DIALECT_DIFF|setops": [
+   [
+    "U+0070",
+    7
+   ],
+   [
+    "U+0061",
+    6
+   ],
+   [
+    "U+0065",
+    6
+   ],
+   [
+    "U+0069",
+    6
+   ],
+   [
+    "U+0078",
+    5
+   ],
+   [
+    "U+0079",
+    5
+   ],
+   [
+    "U+007A",
+    5
+   ],
+   [
+    "U+0062",
+    5
+   ],
+   [
+    "U+0063",
+    5
+   ],
+   [
+    "U+0064",
+    5
+   ],
+   [
+    "U+0066",
+    5
+   ],
+   [
+    "U+0067",
+    5
+   ],
+   [
+    "U+0068",
+    5
+   ],
+   [
+    "U+006A",
+    5
+   ],
+   [
+    "U+006B",
+    5
+   ]
+  ]
+ },
+ "records_written": 2614,
+ "cap_per_category": 3000,
+ "generated": "2026-12-07T10:32:45"
+}

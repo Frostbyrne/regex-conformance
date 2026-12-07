@@ -1,0 +1,8 @@
+{
+  "impls": [
+    {"name": "python-re", "engine": "python_re", "cmd": ["python3", "-I", "harness.py", "re"],
+     "unicode_version": "16.0.0", "pinned": {"python": "3.14.6"}},
+    {"name": "python-regex", "engine": "python_regex", "cmd": [".venv/bin/python", "-I", "harness.py", "regex"],
+     "unicode_version": "18.0.0", "pinned": {"python": "3.14.6", "regex": "2026.12.2"}}
+  ]
+}

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this lab or its results, please cite it as below."
+title: "regex-conformance: claim-aware Unicode semantic conformance of regular-expression engines"
+authors:
+  - name: "James Byrne"
+  - name: "Claude (Anthropic, claude-opus-5-5), autonomous agent"
+type: software
+repository-code: "https://github.com/Frostbyrne/regex-conformance"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-07"
+keywords: [regex, unicode, uts18, case-folding, conformance, differential-testing]
