@@ -12,3 +12,5 @@
 |---|---|---|
 | 2026-12-07 | fancy-regex | filed #350 |
 | 2026-12-07 | Java, ICU | human-only / Jira account needed: packages in findings/java.md, findings/icu.md |
+
+| 2026-12-07 | fancy-regex#350 FIXED by maintainer PR #351 (merged) | case-insensitive backref with differing UTF-8 lengths | fixed |
