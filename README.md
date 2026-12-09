@@ -1,5 +1,7 @@
 # regex-conformance
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011722.svg)](https://doi.org/10.5281/zenodo.25011722)
+
 A claim-aware semantic conformance lab for **regular-expression engines**. It runs **19 configurations of 12 engines** (PCRE2 with UTF and UCP, Oniguruma, ICU4C, RE2, Go, Rust regex, fancy-regex, Python `re` and `regex`, V8 in `u` and `v` modes, Java, and .NET interpreted, compiled and NonBacktracking) over **9,943 cases** each. Expected results are computed from the **Unicode Character Database** for the Unicode version each engine reports, so version skew is never counted as a bug.
 
 Differential regex testing usually produces false positives, because every engine implements its own dialect. This lab instead judges each engine against **its own documented claims**: `claims/claims.json` holds 318 verbatim quotes from each engine's documentation, each checked against a cached copy of that documentation. A divergence counts as a **CLAIM_VIOLATION** only when it contradicts what the engine documents. Everything else is recorded as an informational **DIALECT_DIFF**.
