@@ -10,3 +10,4 @@ license: MIT
 version: "1.0.0"
 date-released: "2026-12-07"
 keywords: [regex, unicode, uts18, case-folding, conformance, differential-testing]
+doi: "10.5281/zenodo.25011722"
